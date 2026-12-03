@@ -4,7 +4,7 @@
 
 [在线游玩 · 魔搭](https://www.modelscope.cn/studios/xiaolv/foldlight-islands) · [下载已发布版本](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases) · [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [MIT License](LICENSE)
 
-当前源码正在准备 **4.2.0**，增加可选的旅途引导，并保留带二次确认的本机进度清空与旧标签页隔离。本轮引导、重置和重新通关仍需完成验收；此前 4.1.0 的发布与测试结果不代表新版已经通过。线上与下载版本以实际发布页面为准，验证范围见 [验收记录](docs/validation-report.md)。
+当前版本 **4.2.0**，增加可选的路线箭头、半透明信使与机关操作引导，并保留带二次确认的本机进度清空与旧标签页隔离。自动化、实际通关、手机布局及部署验证的范围见 [验收记录](docs/validation-report.md)。
 
 ![星图花园的弧形海域](docs/images/overview.png)
 
@@ -16,7 +16,7 @@ Foldlight Islands is an open-source exploration puzzle game built with Three.js 
 
 ## 本地开发和单页游玩
 
-无需开发环境也能游玩：从 [Releases](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases) 选择已发布的单 HTML，双击后用支持 WebGL 2 的浏览器打开。4.2.0 的计划文件名为 `foldlight-islands-v4.2.0.html`，完成验收与发布后提供。Static ZIP 可直接解压上传创空间；源码 ZIP 和仓库用于修改与重新构建。
+无需开发环境也能游玩：从 [Releases](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases) 下载 `foldlight-islands-v4.2.0.html`，双击后用支持 WebGL 2 的浏览器打开。Static ZIP 可直接解压上传创空间；源码 ZIP 和仓库用于修改与重新构建。
 
 需要 Node.js 22 或更高的兼容版本、npm，以及支持 WebGL 2 的现代浏览器。开发依赖已记录在锁文件中。
 

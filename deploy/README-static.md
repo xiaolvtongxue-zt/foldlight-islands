@@ -1,5 +1,5 @@
 ---
-license: mit
+license: MIT License
 language:
 - zh
 tags:

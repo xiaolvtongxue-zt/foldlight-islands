@@ -4,21 +4,30 @@
   "version": "4.2.0",
   "saveSchemaVersion": 4,
   "verifiedDate": "2026-12-03",
-  "status": "local_passed_cloud_pending",
+  "status": "local_and_cloud_passed",
   "localArtifact": {
     "buildCommand": "npm run build",
     "typecheckAndBuildPassed": true,
-    "distributionPackageIntegrityStatus": "pending_final_package"
+    "distributionPackageIntegrityStatus": "local_verified",
+    "htmlBytes": 775730,
+    "htmlSha256": "a6c91aea12da6d4c2e363b727bb12ad0e33ac8d1ba8dbf3e5b5f6587ccc47097"
   },
   "deployment": {
     "platform": "ModelScope Static",
     "studioUrl": "https://www.modelscope.cn/studios/xiaolv/foldlight-islands",
     "gameUrl": "https://xiaolv-foldlight-islands.ms.show/",
     "version": "4.2.0",
-    "verificationStatus": "pending_deployment",
+    "verificationStatus": "passed",
     "latestPreviouslyVerifiedVersion": "4.1.0",
-    "cloudIntegrityVerified": false,
-    "githubReleaseVerified": false
+    "cloudIntegrityVerified": true,
+    "githubReleaseVerified": false,
+    "anonymousHttpStatus": 200,
+    "cloudHtmlBytes": 775730,
+    "cloudHtmlSha256": "a6c91aea12da6d4c2e363b727bb12ad0e33ac8d1ba8dbf3e5b5f6587ccc47097",
+    "identicalToLocalRelease": true,
+    "integrityVerifiedAt": "2026-12-03T07:22:35.534Z",
+    "preferredEntryUrl": "https://www.modelscope.cn/studios/xiaolv/foldlight-islands",
+    "releaseUrl": "https://github.com/xiaolvtongxue-zt/foldlight-islands/releases/tag/v4.2.0"
   },
   "automated": {
     "command": "npm test",
@@ -47,7 +56,11 @@
     },
     "githubCi": {
       "version": "4.2.0",
-      "status": "pending_publish"
+      "status": "success",
+      "durationSeconds": 41,
+      "sourceCommit": "930408ee92a4db99a3b43ac1e16f8864f9fc4274",
+      "runUrl": "https://github.com/xiaolvtongxue-zt/foldlight-islands/actions/runs/47056431125",
+      "verifiedAt": "2026-12-03T07:19:08.608Z"
     }
   },
   "browser": {
@@ -118,12 +131,16 @@
       },
       "verifiedAt": "2026-12-03T07:08:42.358Z"
     },
-    "cloudGuidance": {
-      "verificationStatus": "pending_deployment",
-      "chaptersCompleted": 0
-    },
     "cloudReset": {
-      "verificationStatus": "pending_deployment"
+      "verificationStatus": "passed",
+      "cancelReturnedToHandbook": true,
+      "resetConfirmed": true,
+      "staleTabFrozen": true,
+      "escapeCannotDismiss": true,
+      "staleReloadFresh": true,
+      "reloadHasNoContinue": true,
+      "guidePreferenceReset": true,
+      "verifiedAt": "2026-12-03T07:24:36.166Z"
     },
     "localMobileGuidance": {
       "verificationStatus": "passed",
@@ -163,8 +180,106 @@
       "scope": "One complete guided chapter on a mobile-sized viewport; not an eight-chapter mobile replay."
     },
     "shortLandscapeAtlasAdjustment": {
-      "verificationStatus": "pending_final_build_and_screenshot",
-      "scope": "Last CSS adjustment separating the atlas and view-toggle controls."
+      "verificationStatus": "passed",
+      "atlasBottom": 266,
+      "viewToggleTop": 271,
+      "overlap": false,
+      "verificationMethod": "Final build and screenshot visually checked by the browser operator."
+    },
+    "cloudMain": {
+      "verificationStatus": "passed",
+      "chaptersCompleted": 8,
+      "successfulRouteActions": 625,
+      "allCompleted": true,
+      "guideEnabled": true,
+      "puzzleRevealVerified": true,
+      "puzzleFirstFrameScreenshots": 15,
+      "view": "ModelScope public production iframe",
+      "method": "Fixed legal main-story route using real keyboard and puzzle-button actions. Player position and completion dialogue were checked. Guidance was enabled and the next-step reveal button was used at each puzzle; live planner navigation did not select this route.",
+      "outerViewportRequested": {
+        "width": 390,
+        "height": 844
+      },
+      "actualGameViewport": {
+        "width": 1280,
+        "verificationStatus": "measured",
+        "userAgent": "desktop",
+        "evidence": "Browser operator measured the embedded game after the first route."
+      },
+      "mobileResponsiveLayoutStatus": "not_claimed_desktop_user_agent",
+      "runtimeErrorCount": null,
+      "runtimeErrorEvidence": "The cloud summary reports completion and controls; it does not supply JavaScript error-log counts.",
+      "completedAt": "2026-12-03T07:28:38.132Z",
+      "testProgressCleared": true,
+      "guideDefaultOffAfterClear": true,
+      "cleanupVerifiedAt": "2026-12-03T07:35:17.793Z"
+    },
+    "cloudMobileMain": {
+      "verificationStatus": "passed",
+      "chaptersCompleted": 8,
+      "successfulRouteActions": 625,
+      "allCompleted": true,
+      "guideEnabled": true,
+      "puzzleRevealVerified": true,
+      "puzzleFirstFrameScreenshots": 15,
+      "outerViewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "actualGameWidth": 390,
+      "mobileUserAgent": true,
+      "physicalDeviceTest": false,
+      "method": "A separate replay with a mobile user agent and measured 390 px game iframe. Real keyboard and puzzle-button actions follow the fixed legal main-story route; each puzzle next-step reveal and each chapter completion were checked.",
+      "runtimeErrorCount": null,
+      "runtimeErrorEvidence": "The cloud summary does not supply JavaScript error-log counts.",
+      "completedAt": "2026-12-03T07:44:23.754Z",
+      "testProgressCleared": true,
+      "guideDefaultOffAfterClear": true,
+      "cleanupVerifiedAt": "2026-12-03T07:44:24.812Z",
+      "platformAnnouncementDismissedBeforeRun": true,
+      "announcementTextAbsentBeforeRun": true,
+      "visualEvidence": "Final mobile replay after the platform announcement was closed; earlier announcement-covered screenshots are excluded.",
+      "visuallyVerifiedPuzzleKinds": [
+        {
+          "id": "harbor-circuit",
+          "kind": "circuit",
+          "controlsAndNextStepVisible": true,
+          "scrollingPanelUsable": true
+        },
+        {
+          "id": "court-mirrors",
+          "kind": "mirrors",
+          "controlsAndNextStepVisible": true,
+          "scrollingPanelUsable": true
+        },
+        {
+          "id": "cloud-code",
+          "kind": "code",
+          "controlsAndNextStepVisible": true,
+          "scrollingPanelUsable": true
+        },
+        {
+          "id": "voyage-circuit",
+          "kind": "balance",
+          "controlsAndNextStepVisible": true,
+          "scrollingPanelUsable": true
+        },
+        {
+          "id": "archive-circuit",
+          "kind": "gears",
+          "controlsAndNextStepVisible": true,
+          "scrollingPanelUsable": true
+        },
+        {
+          "id": "final-circuit",
+          "kind": "pipes",
+          "controlsAndNextStepVisible": true,
+          "scrollingPanelUsable": true
+        }
+      ],
+      "platformFloatingControlsRemain": true,
+      "platformFloatingControlsObscureKeyPuzzleControls": false
     }
   },
   "chapters": [
@@ -221,7 +336,18 @@
         }
       ],
       "observedRuntimeErrors": 0,
-      "finishedAt": "2026-12-03T07:00:07.704Z"
+      "finishedAt": "2026-12-03T07:00:07.704Z",
+      "cloudMainActions": 38,
+      "cloudCompleted": true,
+      "cloudGuideEnabled": true,
+      "cloudPuzzleRevealVerified": true,
+      "cloudVerifiedAt": "2026-12-03T07:26:12.266Z",
+      "cloudMobileMainActions": 38,
+      "cloudMobileCompleted": true,
+      "cloudMobileActualGameWidth": 390,
+      "cloudMobileGuideEnabled": true,
+      "cloudMobilePuzzleRevealVerified": true,
+      "cloudMobileVerifiedAt": "2026-12-03T07:41:47.435Z"
     },
     {
       "chapter": 2,
@@ -270,7 +396,18 @@
         }
       ],
       "observedRuntimeErrors": 0,
-      "finishedAt": "2026-12-03T07:01:37.882Z"
+      "finishedAt": "2026-12-03T07:01:37.882Z",
+      "cloudMainActions": 52,
+      "cloudCompleted": true,
+      "cloudGuideEnabled": true,
+      "cloudPuzzleRevealVerified": true,
+      "cloudVerifiedAt": "2026-12-03T07:26:24.295Z",
+      "cloudMobileMainActions": 52,
+      "cloudMobileCompleted": true,
+      "cloudMobileActualGameWidth": 390,
+      "cloudMobileGuideEnabled": true,
+      "cloudMobilePuzzleRevealVerified": true,
+      "cloudMobileVerifiedAt": "2026-12-03T07:42:00.569Z"
     },
     {
       "chapter": 3,
@@ -325,7 +462,18 @@
         }
       ],
       "observedRuntimeErrors": 0,
-      "finishedAt": "2026-12-03T07:02:23.408Z"
+      "finishedAt": "2026-12-03T07:02:23.408Z",
+      "cloudMainActions": 66,
+      "cloudCompleted": true,
+      "cloudGuideEnabled": true,
+      "cloudPuzzleRevealVerified": true,
+      "cloudVerifiedAt": "2026-12-03T07:26:40.051Z",
+      "cloudMobileMainActions": 66,
+      "cloudMobileCompleted": true,
+      "cloudMobileActualGameWidth": 390,
+      "cloudMobileGuideEnabled": true,
+      "cloudMobilePuzzleRevealVerified": true,
+      "cloudMobileVerifiedAt": "2026-12-03T07:42:16.635Z"
     },
     {
       "chapter": 4,
@@ -380,7 +528,18 @@
         }
       ],
       "observedRuntimeErrors": 0,
-      "finishedAt": "2026-12-03T07:03:12.172Z"
+      "finishedAt": "2026-12-03T07:03:12.172Z",
+      "cloudMainActions": 65,
+      "cloudCompleted": true,
+      "cloudGuideEnabled": true,
+      "cloudPuzzleRevealVerified": true,
+      "cloudVerifiedAt": "2026-12-03T07:26:55.428Z",
+      "cloudMobileMainActions": 65,
+      "cloudMobileCompleted": true,
+      "cloudMobileActualGameWidth": 390,
+      "cloudMobileGuideEnabled": true,
+      "cloudMobilePuzzleRevealVerified": true,
+      "cloudMobileVerifiedAt": "2026-12-03T07:42:32.327Z"
     },
     {
       "chapter": 5,
@@ -441,7 +600,18 @@
         }
       ],
       "observedRuntimeErrors": 0,
-      "finishedAt": "2026-12-03T07:03:59.653Z"
+      "finishedAt": "2026-12-03T07:03:59.653Z",
+      "cloudMainActions": 74,
+      "cloudCompleted": true,
+      "cloudGuideEnabled": true,
+      "cloudPuzzleRevealVerified": true,
+      "cloudVerifiedAt": "2026-12-03T07:27:13.730Z",
+      "cloudMobileMainActions": 74,
+      "cloudMobileCompleted": true,
+      "cloudMobileActualGameWidth": 390,
+      "cloudMobileGuideEnabled": true,
+      "cloudMobilePuzzleRevealVerified": true,
+      "cloudMobileVerifiedAt": "2026-12-03T07:42:51.941Z"
     },
     {
       "chapter": 6,
@@ -508,7 +678,18 @@
         }
       ],
       "observedRuntimeErrors": 0,
-      "finishedAt": "2026-12-03T07:04:53.217Z"
+      "finishedAt": "2026-12-03T07:04:53.217Z",
+      "cloudMainActions": 114,
+      "cloudCompleted": true,
+      "cloudGuideEnabled": true,
+      "cloudPuzzleRevealVerified": true,
+      "cloudVerifiedAt": "2026-12-03T07:27:42.301Z",
+      "cloudMobileMainActions": 114,
+      "cloudMobileCompleted": true,
+      "cloudMobileActualGameWidth": 390,
+      "cloudMobileGuideEnabled": true,
+      "cloudMobilePuzzleRevealVerified": true,
+      "cloudMobileVerifiedAt": "2026-12-03T07:43:22.892Z"
     },
     {
       "chapter": 7,
@@ -569,7 +750,18 @@
         }
       ],
       "observedRuntimeErrors": 0,
-      "finishedAt": "2026-12-03T07:05:42.689Z"
+      "finishedAt": "2026-12-03T07:05:42.689Z",
+      "cloudMainActions": 91,
+      "cloudCompleted": true,
+      "cloudGuideEnabled": true,
+      "cloudPuzzleRevealVerified": true,
+      "cloudVerifiedAt": "2026-12-03T07:28:05.914Z",
+      "cloudMobileMainActions": 91,
+      "cloudMobileCompleted": true,
+      "cloudMobileActualGameWidth": 390,
+      "cloudMobileGuideEnabled": true,
+      "cloudMobilePuzzleRevealVerified": true,
+      "cloudMobileVerifiedAt": "2026-12-03T07:43:48.453Z"
     },
     {
       "chapter": 8,
@@ -636,7 +828,18 @@
         }
       ],
       "observedRuntimeErrors": 0,
-      "finishedAt": "2026-12-03T07:06:46.778Z"
+      "finishedAt": "2026-12-03T07:06:46.778Z",
+      "cloudMainActions": 125,
+      "cloudCompleted": true,
+      "cloudGuideEnabled": true,
+      "cloudPuzzleRevealVerified": true,
+      "cloudVerifiedAt": "2026-12-03T07:28:38.132Z",
+      "cloudMobileMainActions": 125,
+      "cloudMobileCompleted": true,
+      "cloudMobileActualGameWidth": 390,
+      "cloudMobileGuideEnabled": true,
+      "cloudMobilePuzzleRevealVerified": true,
+      "cloudMobileVerifiedAt": "2026-12-03T07:44:23.754Z"
     }
   ],
   "previousVersionEvidence": {
@@ -856,14 +1059,30 @@
     ]
   },
   "limits": [
-    "Version 4.2.0 has local verification only; its ModelScope deployment, cloud behavior, GitHub CI and release are not yet verified.",
-    "The current guided browser route completes all main and selected side/hidden tasks and all twenty-one puzzles, but does not collect every memory or note.",
-    "Chapter one retains all 128 observed actions, including repeated openings of completed puzzles; puzzle coverage is deduplicated by puzzle ID.",
-    "The final short-landscape atlas/view-toggle spacing adjustment and distribution-package integrity await their final checks.",
+    "The source upload, GitHub CI, local package, cloud HTML integrity, cloud reset and the accepted desktop/mobile main-story replays passed. Asset upload and verification are not asserted by this source report; use the actual Release and its SHA256SUMS.txt.",
+    "The local guided browser route completes all main and selected side/hidden tasks and all twenty-one puzzles, but does not collect every memory or note.",
+    "Chapter one retains all 128 observed local actions, including repeated openings of completed puzzles; puzzle coverage is deduplicated by puzzle ID.",
+    "The two cloud runs each use a fixed legal main-story route and verify guidance controls. They do not establish live-planner navigation or complete side quests and collections.",
+    "The first cloud route used a desktop user agent and a measured 1280 px game iframe. The second used a mobile user agent with measured outer, document and game widths of 390 px; neither is a physical-phone test.",
+    "The cloud summaries supply no JavaScript error-log counts; no zero-error claim is made.",
     "Planner timings are measurements on one local machine, not frame-rate or device performance guarantees.",
     "Reset generation isolation does not merge ordinary concurrent saves in the same journey; the last write still wins.",
-    "Version 4.1.0 cloud results and version 4.0.0 completionist/offline results are historical evidence, not a rerun on version 4.2.0.",
+    "Version 4.1.0 and version 4.0.0 records are historical evidence, not included in version 4.2.0 action counts.",
+    "The local mobile-sized route covers chapter one; the separate mobile-user-agent cloud route covers all eight main-story chapters. These do not constitute a complete device/browser matrix.",
+    "Direct top-level navigation to the game host returns to the platform; it is not recommended as a workaround for platform mobile layout.",
     "Docker build and container runtime, a complete browser/device matrix, and long-term uptime/resource quotas were not tested.",
-    "The mobile browser route covers chapter one at 390 by 844, not all eight chapters or a complete device matrix."
-  ]
+    "An earlier mobile replay had a platform announcement over the game. Those screenshots are excluded from visual acceptance; the reported final mobile replay closes the announcement first and verifies its absence."
+  ],
+  "sourcePublication": {
+    "platform": "GitHub",
+    "sourceCommit": "930408ee92a4db99a3b43ac1e16f8864f9fc4274",
+    "commitUrl": "https://github.com/xiaolvtongxue-zt/foldlight-islands/commit/930408ee92a4db99a3b43ac1e16f8864f9fc4274",
+    "sourceFilesVerified": 61,
+    "method": "Each of the sixty-one uploaded source files was verified against its Git blob.",
+    "verifiedAt": "2026-12-03T07:18:50.234Z",
+    "releaseAssetsStatus": "verification_not_asserted_in_source_report",
+    "releaseUrl": "https://github.com/xiaolvtongxue-zt/foldlight-islands/releases/tag/v4.2.0",
+    "releaseChecksumFile": "SHA256SUMS.txt",
+    "releaseAssetVerificationNote": "Use the SHA256SUMS.txt attached to the actual Release to verify downloaded assets. This source report does not pre-assert successful asset upload or verification and does not embed its own source-archive hash."
+  }
 }
