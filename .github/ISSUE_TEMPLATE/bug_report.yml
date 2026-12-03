@@ -1,0 +1,35 @@
+name: 问题报告
+description: 报告游戏逻辑、画面、操作或构建问题。
+title: "[Bug] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 出现了什么问题？
+      description: 请区分预期行为与实际结果。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现？
+      description: 写明章节、地点、当前维度和操作顺序；如涉及续玩，请说明是否从存档恢复。
+      placeholder: |
+        1. 进入……章节
+        2. 在……地点切换至……维度
+        3. 执行……
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 系统、浏览器版本、桌面或手机，以及本地构建或在线版本。
+      placeholder: Windows / Chrome；或 iOS / Safari
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 截图或相关错误
+      description: 可粘贴已脱敏的截图和控制台错误。不要上传 Cookie、令牌、完整浏览器配置或个人数据。
