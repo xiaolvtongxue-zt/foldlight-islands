@@ -2,9 +2,9 @@
 
 **把世界折起，让远方靠近。**
 
-[在线游玩 · 魔搭](https://www.modelscope.cn/studios/xiaolv/foldlight-islands) · [下载游戏与部署包](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases) · [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [MIT License](LICENSE)
+[在线游玩 · 魔搭](https://www.modelscope.cn/studios/xiaolv/foldlight-islands) · [下载 v4.1.0 游戏与部署包](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases/tag/v4.1.0) · [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [MIT License](LICENSE)
 
-当前源码版本为 **4.1.0**，新增带二次确认的本机进度清空与旧标签页隔离。本地自动化测试、构建及清空专项已通过；**新版云端部署与验证仍待完成**，结果见 [验收记录](docs/validation-report.md)。
+当前版本为 **4.1.0**，新增带二次确认的本机进度清空与旧标签页隔离。109 项本地测试、GitHub CI、本地及魔搭官方全屏视图的八章主线复测、清空专项均已通过；线上 HTML 与本地产物一致。具体覆盖范围见 [验收记录](docs/validation-report.md)。
 
 ![星图花园的弧形海域](docs/images/overview.png)
 
@@ -16,7 +16,7 @@ Foldlight Islands is an open-source exploration puzzle game built with Three.js 
 
 ## 本地开发和单页游玩
 
-无需开发环境也能游玩：正式发布后，可下载 [foldlight-islands-v4.1.0.html](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases/download/v4.1.0/foldlight-islands-v4.1.0.html)，双击后用支持 WebGL 2 的浏览器打开。该链接在 v4.1.0 发布完成后生效；此前已发布的版本可在 [Releases](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases) 中选择。Static ZIP 可直接解压上传创空间；源码 ZIP 和仓库用于修改与重新构建。
+无需开发环境也能游玩：下载 [foldlight-islands-v4.1.0.html](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases/download/v4.1.0/foldlight-islands-v4.1.0.html)，双击后用支持 WebGL 2 的浏览器打开。各版本附件见 [Releases](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases)。Static ZIP 可直接解压上传创空间；源码 ZIP 和仓库用于修改与重新构建。
 
 需要 Node.js 22 或更高的兼容版本、npm，以及支持 WebGL 2 的现代浏览器。开发依赖已记录在锁文件中。
 

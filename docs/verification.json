@@ -4,7 +4,7 @@
   "version": "4.1.0",
   "saveSchemaVersion": 4,
   "verifiedDate": "2026-12-03",
-  "status": "local_passed_cloud_pending",
+  "status": "local_and_cloud_passed",
   "localArtifact": {
     "htmlBytes": 740767,
     "htmlSha256": "517f88ef8076deb0fcc8bbc317d94a6a4d140e21e670c6d41840d281c515098c"
@@ -14,10 +14,13 @@
     "studioUrl": "https://www.modelscope.cn/studios/xiaolv/foldlight-islands",
     "gameUrl": "https://xiaolv-foldlight-islands.ms.show/",
     "version": "4.1.0",
-    "verificationStatus": "pending",
-    "anonymousHttpStatus": null,
-    "identicalToLocalRelease": null,
-    "cloudHtmlSha256": null
+    "verificationStatus": "passed",
+    "anonymousHttpStatus": 200,
+    "identicalToLocalRelease": true,
+    "cloudHtmlSha256": "517f88ef8076deb0fcc8bbc317d94a6a4d140e21e670c6d41840d281c515098c",
+    "cloudHtmlBytes": 740767,
+    "integrityVerifiedAt": "2026-12-03T04:41:33.311Z",
+    "modelscopeCommit": "0ceb3336"
   },
   "automated": {
     "command": "npm test",
@@ -29,7 +32,14 @@
     "abstractQuestStates": 583058,
     "allQuestStatesCanReachWin": true,
     "puzzleInternalStatesVerifiedSeparately": true,
-    "storageInterleavingAndFailureCasesPassed": true
+    "storageInterleavingAndFailureCasesPassed": true,
+    "githubCi": {
+      "status": "success",
+      "durationSeconds": 38,
+      "sourceCommit": "95702e983479f25ba9185fa3dc9f39d1ec460dd7",
+      "commitUrl": "https://github.com/xiaolvtongxue-zt/foldlight-islands/commit/95702e983479f25ba9185fa3dc9f39d1ec460dd7",
+      "runUrl": "https://github.com/xiaolvtongxue-zt/foldlight-islands/actions/runs/47036758717"
+    }
   },
   "browser": {
     "tool": "ego-browser",
@@ -46,6 +56,8 @@
       "onlyActiveMarkerRemainsAfterReset": true,
       "realLegacyVersionWriteIgnored": true,
       "newCheckpointRestored": true,
+      "allEightCompletedThenCleared": true,
+      "postWinReloadHasNoContinue": true,
       "staleNewVersionTabFrozen": true,
       "escapeCannotDismiss": true,
       "refreshLoadsFreshJourney": true,
@@ -53,7 +65,12 @@
       "stalePanelsCannotReplaceRefresh": true,
       "focusTrap": true,
       "quotaFailurePreservesProgress": true,
-      "quotaFailureMessage": "暂时无法清空"
+      "quotaFailureMessage": "暂时无法清空",
+      "simulatedPostCommitUiFailure": {
+        "correctlyReportedAsAlreadyCleared": true,
+        "message": "进度已清空，但页面未能重新加载场景",
+        "refreshLoadsFreshJourney": true
+      }
     },
     "localMobileConfirmation": {
       "width": 390,
@@ -63,11 +80,27 @@
       "cancelInitiallyFocused": true
     },
     "cloudMain": {
-      "verificationStatus": "pending",
-      "chaptersCompleted": null,
-      "successfulRouteActions": null,
+      "verificationStatus": "passed",
+      "chaptersCompleted": 8,
+      "successfulRouteActions": 625,
+      "allCompleted": true,
+      "view": "ModelScope official full view",
+      "viewUrl": "https://www.modelscope.cn/studios/xiaolv/foldlight-islands?mode=full",
+      "method": "Real ego-browser keyboard and puzzle-button actions in the production iframe; DOM player position and visible completion dialogue verified.",
       "runtimeErrorsCollected": false,
-      "runtimeErrorCount": null
+      "runtimeErrorCount": null,
+      "completedAt": "2026-12-03T04:48:30.283Z"
+    },
+    "cloudReset": {
+      "cancelReturnedToHandbook": true,
+      "resetConfirmed": true,
+      "staleTabFrozen": true,
+      "escapeCannotDismiss": true,
+      "reloadHasNoContinue": true,
+      "verifiedAt": "2026-12-03T04:42:04.549Z",
+      "allEightCompletedThenCleared": true,
+      "postWinRefreshHasNoContinue": true,
+      "postWinResetVerifiedAt": "2026-12-03T04:48:56.835Z"
     }
   },
   "chapters": [
@@ -75,49 +108,65 @@
       "chapter": 1,
       "title": "潮汐邮港",
       "localMainActions": 38,
-      "localCompleted": true
+      "localCompleted": true,
+      "cloudMainActions": 38,
+      "cloudCompleted": true
     },
     {
       "chapter": 2,
       "title": "风栖庭院",
       "localMainActions": 52,
-      "localCompleted": true
+      "localCompleted": true,
+      "cloudMainActions": 52,
+      "cloudCompleted": true
     },
     {
       "chapter": 3,
       "title": "云尽灯塔",
       "localMainActions": 66,
-      "localCompleted": true
+      "localCompleted": true,
+      "cloudMainActions": 66,
+      "cloudCompleted": true
     },
     {
       "chapter": 4,
       "title": "潮汐水闸",
       "localMainActions": 65,
-      "localCompleted": true
+      "localCompleted": true,
+      "cloudMainActions": 65,
+      "cloudCompleted": true
     },
     {
       "chapter": 5,
       "title": "星图花园",
       "localMainActions": 74,
-      "localCompleted": true
+      "localCompleted": true,
+      "cloudMainActions": 74,
+      "cloudCompleted": true
     },
     {
       "chapter": 6,
       "title": "远航灯塔",
       "localMainActions": 114,
-      "localCompleted": true
+      "localCompleted": true,
+      "cloudMainActions": 114,
+      "cloudCompleted": true
     },
     {
       "chapter": 7,
       "title": "回声档案馆",
       "localMainActions": 91,
-      "localCompleted": true
+      "localCompleted": true,
+      "cloudMainActions": 91,
+      "cloudCompleted": true
     },
     {
       "chapter": 8,
       "title": "万象归航",
       "localMainActions": 125,
-      "localCompleted": true
+      "localCompleted": true,
+      "cloudMainActions": 125,
+      "cloudCompleted": true
     }
   ],
   "previousVersionEvidence": {
@@ -156,7 +205,9 @@
     }
   },
   "limits": [
-    "Version 4.1.0 cloud deployment and integrity verification are pending.",
+    "Cloud main-story verification used ModelScope official full view; the ordinary embedded view was checked for reset behavior, not a complete eight-chapter replay.",
+    "Cloud JavaScript error logs were not collected.",
+    "Both 4.1.0 browser runs are main-story routes, not a completionist rerun.",
     "Reset generation isolation does not merge ordinary saves from concurrent tabs in the same journey; last writer still wins.",
     "Version 4.0.0 completionist and offline checks are historical evidence, not a rerun for 4.1.0.",
     "Docker build and container runtime were not tested locally.",
