@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
   "project": "Foldlight Islands",
-  "version": "4.0.0",
+  "version": "4.1.0",
+  "saveSchemaVersion": 4,
   "verifiedDate": "2026-12-03",
+  "status": "local_passed_cloud_pending",
+  "localArtifact": {
+    "htmlBytes": 740767,
+    "htmlSha256": "517f88ef8076deb0fcc8bbc317d94a6a4d140e21e670c6d41840d281c515098c"
+  },
   "deployment": {
     "platform": "ModelScope Static",
     "studioUrl": "https://www.modelscope.cn/studios/xiaolv/foldlight-islands",
     "gameUrl": "https://xiaolv-foldlight-islands.ms.show/",
-    "creationUi": {
-      "resource": "Free CPU 2 vCPU / 8 GB",
-      "oauthEnabled": false
-    },
-    "schemaResourceEnum": "platform/2v-cpu-16g-mem",
-    "schemaUiMismatch": "The schema enum says 16 GB; the actual creation UI offered 8 GB. No claim of 16 GB allocation.",
-    "anonymousHttpStatus": 200,
-    "htmlBytes": 735629,
-    "htmlSha256": "0653d80e2c4c44fa02d81efd69f53c65f825d36417bec88debf2639bebf0169c",
-    "identicalToLocalRelease": true,
-    "integrityVerifiedAt": "2026-12-03T03:22:06.949Z"
+    "version": "4.1.0",
+    "verificationStatus": "pending",
+    "anonymousHttpStatus": null,
+    "identicalToLocalRelease": null,
+    "cloudHtmlSha256": null
   },
   "automated": {
     "command": "npm test",
-    "nodeVersion": "v22.14.0",
-    "environment": "Windows x64",
-    "passed": 92,
+    "passed": 109,
     "failed": 0,
     "skipped": 0,
+    "packageCommand": "npm run package",
     "typecheckBuildAndPackagePassed": true,
     "abstractQuestStates": 583058,
     "allQuestStatesCanReachWin": true,
-    "puzzleInternalStatesVerifiedSeparately": true
+    "puzzleInternalStatesVerifiedSeparately": true,
+    "storageInterleavingAndFailureCasesPassed": true
   },
   "browser": {
     "tool": "ego-browser",
@@ -39,6 +39,90 @@
       "allCompleted": true,
       "observedRuntimeErrors": 0
     },
+    "localReset": {
+      "cancelPreservesProgress": true,
+      "resetsToUnstartedFirstChapter": true,
+      "continueButtonHidden": true,
+      "onlyActiveMarkerRemainsAfterReset": true,
+      "realLegacyVersionWriteIgnored": true,
+      "newCheckpointRestored": true,
+      "staleNewVersionTabFrozen": true,
+      "escapeCannotDismiss": true,
+      "refreshLoadsFreshJourney": true,
+      "stalePanelEntrypointsChecked": 6,
+      "stalePanelsCannotReplaceRefresh": true,
+      "focusTrap": true,
+      "quotaFailurePreservesProgress": true,
+      "quotaFailureMessage": "暂时无法清空"
+    },
+    "localMobileConfirmation": {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "buttonMinimumHeight": 44,
+      "cancelInitiallyFocused": true
+    },
+    "cloudMain": {
+      "verificationStatus": "pending",
+      "chaptersCompleted": null,
+      "successfulRouteActions": null,
+      "runtimeErrorsCollected": false,
+      "runtimeErrorCount": null
+    }
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "潮汐邮港",
+      "localMainActions": 38,
+      "localCompleted": true
+    },
+    {
+      "chapter": 2,
+      "title": "风栖庭院",
+      "localMainActions": 52,
+      "localCompleted": true
+    },
+    {
+      "chapter": 3,
+      "title": "云尽灯塔",
+      "localMainActions": 66,
+      "localCompleted": true
+    },
+    {
+      "chapter": 4,
+      "title": "潮汐水闸",
+      "localMainActions": 65,
+      "localCompleted": true
+    },
+    {
+      "chapter": 5,
+      "title": "星图花园",
+      "localMainActions": 74,
+      "localCompleted": true
+    },
+    {
+      "chapter": 6,
+      "title": "远航灯塔",
+      "localMainActions": 114,
+      "localCompleted": true
+    },
+    {
+      "chapter": 7,
+      "title": "回声档案馆",
+      "localMainActions": 91,
+      "localCompleted": true
+    },
+    {
+      "chapter": 8,
+      "title": "万象归航",
+      "localMainActions": 125,
+      "localCompleted": true
+    }
+  ],
+  "previousVersionEvidence": {
+    "version": "4.0.0",
+    "appliesToCurrentVersionOnlyAsHistory": true,
     "localCompletionist": {
       "chapters": 8,
       "actions": 2660,
@@ -49,107 +133,33 @@
       "memories": 32,
       "notes": 37
     },
-    "cloudMain": {
-      "chapters": 8,
-      "successfulRouteActions": 625,
-      "allCompleted": true,
-      "method": "Real keyboard and button actions; DOM player position and visible completion dialogue.",
-      "runtimeErrorsCollected": false,
-      "runtimeErrorCount": null,
-      "chapter6RetriedAfterBackgroundPause": true,
-      "completedAt": "2026-12-03T03:30:06.705Z"
-    },
     "localRegressionAssertions": {
       "total": 34,
       "passed": 34
-    },
-    "localMobileViewport": {
-      "width": 390,
-      "height": 844,
-      "realTouchChecked": true,
-      "cargoLayoutOverflow": false
     },
     "localOffline": {
       "movementAndHintsPassed": true,
       "externalResourceRequests": 0
     },
-    "priorHintSample": {
+    "hintSample": {
       "states": 137,
       "searchFallbacks": 0,
       "maximumObservedMs": 85,
       "timingIsMachineDependent": true
+    },
+    "cloudMain": {
+      "chapters": 8,
+      "successfulRouteActions": 625,
+      "allCompleted": true,
+      "method": "DOM player position and visible completion dialogue",
+      "runtimeErrorsCollected": false
     }
   },
-  "chapters": [
-    {
-      "chapter": 1,
-      "title": "潮汐邮港",
-      "localMainActions": 38,
-      "cloudMainActions": 38,
-      "localCompletionistActions": 233,
-      "cloudCompleted": true
-    },
-    {
-      "chapter": 2,
-      "title": "风栖庭院",
-      "localMainActions": 52,
-      "cloudMainActions": 52,
-      "localCompletionistActions": 275,
-      "cloudCompleted": true
-    },
-    {
-      "chapter": 3,
-      "title": "云尽灯塔",
-      "localMainActions": 66,
-      "cloudMainActions": 66,
-      "localCompletionistActions": 328,
-      "cloudCompleted": true
-    },
-    {
-      "chapter": 4,
-      "title": "潮汐水闸",
-      "localMainActions": 65,
-      "cloudMainActions": 65,
-      "localCompletionistActions": 331,
-      "cloudCompleted": true
-    },
-    {
-      "chapter": 5,
-      "title": "星图花园",
-      "localMainActions": 74,
-      "cloudMainActions": 74,
-      "localCompletionistActions": 362,
-      "cloudCompleted": true
-    },
-    {
-      "chapter": 6,
-      "title": "远航灯塔",
-      "localMainActions": 114,
-      "cloudMainActions": 114,
-      "localCompletionistActions": 330,
-      "cloudCompleted": true
-    },
-    {
-      "chapter": 7,
-      "title": "回声档案馆",
-      "localMainActions": 91,
-      "cloudMainActions": 91,
-      "localCompletionistActions": 368,
-      "cloudCompleted": true
-    },
-    {
-      "chapter": 8,
-      "title": "万象归航",
-      "localMainActions": 125,
-      "cloudMainActions": 125,
-      "localCompletionistActions": 433,
-      "cloudCompleted": true
-    }
-  ],
   "limits": [
+    "Version 4.1.0 cloud deployment and integrity verification are pending.",
+    "Reset generation isolation does not merge ordinary saves from concurrent tabs in the same journey; last writer still wins.",
+    "Version 4.0.0 completionist and offline checks are historical evidence, not a rerun for 4.1.0.",
     "Docker build and container runtime were not tested locally.",
-    "Cloud JavaScript error logs were not collected.",
-    "The cloud main-story pass is not a cloud completionist or mobile-device test.",
     "No complete device/browser matrix, long-term uptime or resource-quota verification."
   ]
 }

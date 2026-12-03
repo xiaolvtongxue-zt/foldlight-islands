@@ -2,7 +2,9 @@
 
 **把世界折起，让远方靠近。**
 
-[在线游玩 · 魔搭](https://www.modelscope.cn/studios/xiaolv/foldlight-islands) · [下载游戏与部署包](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases/latest) · [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [MIT License](LICENSE)
+[在线游玩 · 魔搭](https://www.modelscope.cn/studios/xiaolv/foldlight-islands) · [下载游戏与部署包](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases) · [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [MIT License](LICENSE)
+
+当前源码版本为 **4.1.0**，新增带二次确认的本机进度清空与旧标签页隔离。本地自动化测试、构建及清空专项已通过；**新版云端部署与验证仍待完成**，结果见 [验收记录](docs/validation-report.md)。
 
 ![星图花园的弧形海域](docs/images/overview.png)
 
@@ -14,7 +16,7 @@ Foldlight Islands is an open-source exploration puzzle game built with Three.js 
 
 ## 本地开发和单页游玩
 
-无需开发环境也能游玩：在 [Releases](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases) 下载单独的 `foldlight-islands-v4.0.0.html`，双击后用支持 WebGL 2 的浏览器打开。Static ZIP 可直接解压上传创空间；源码 ZIP 和仓库用于修改与重新构建。
+无需开发环境也能游玩：正式发布后，可下载 [foldlight-islands-v4.1.0.html](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases/download/v4.1.0/foldlight-islands-v4.1.0.html)，双击后用支持 WebGL 2 的浏览器打开。该链接在 v4.1.0 发布完成后生效；此前已发布的版本可在 [Releases](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases) 中选择。Static ZIP 可直接解压上传创空间；源码 ZIP 和仓库用于修改与重新构建。
 
 需要 Node.js 22 或更高的兼容版本、npm，以及支持 WebGL 2 的现代浏览器。开发依赖已记录在锁文件中。
 
@@ -79,11 +81,27 @@ npm run preview
 
 水闸需要往返同一阀门切换高低水位；星图顺序见碑文，按错会重置当轮符文进度。可选支线与航记不阻碍主线通关。每篇航记记录一段具体的人物与地点故事，可在任务手册重读。无需跳跃或拼反应，错误路线不会扣除生命，可随时重来。
 
-自动存档保存在浏览器 `localStorage` 的 `foldlight-v4` 中，记录当前节点、维度、任务与永久发现标记、收集物、符文进度、机关面板状态、已读笔记和已探索地点；通过首页“继续上次的旅程”恢复最近检查点。存档也保存章节解锁、航记最佳数量与已完成支线。按 R 会重来本章；章节菜单会继续有检查点的章节，其余已解锁章节可重游。
+## 自动存档与清空进度
+
+进度保存在**当前浏览器、当前站点**的本地存储中，不属于魔搭或 GitHub 账号；登录同一账号也不会跨浏览器、跨设备或跨站点同步。分享 HTML 文件不会分享你的存档。禁用本地存储时仍可游玩，但进度可能无法保留。
+
+自动存档记录当前节点、维度、任务与永久发现标记、收集物、符文进度、机关面板状态、已读笔记和已探索地点；通过首页“继续上次的旅程”恢复最近检查点。存档也保存章节解锁、航记最佳数量与已完成支线。章节菜单会继续有检查点的章节，其余已解锁章节可重游。
+
+| 操作 | 影响 |
+| --- | --- |
+| 按 R，确认重来当前章节 | 本章的位置、机关和本次收集进度重新开始；已解锁章节和通关收藏记录保留 |
+| 设置 → 清空本机全部进度 → 再次确认 | 清除当前浏览器、当前站点的全部旅程进度，包括章节解锁、通关收藏、支线记录和检查点，从全新旅程开始；不可撤销 |
+| 在二次确认中取消 | 保留原进度，继续当前旅程 |
+
+清空后，其他已打开的新版标签页会在发现旅程已更换时停止写回旧进度，并提示刷新；请刷新后再继续。清空只作用于本浏览器的这个游戏站点，不会清除其他设备、其他站点或账号的数据。
+
+若浏览器无法写入清空标记，会提示“暂时无法清空”并保留原有进度。旅程隔离防止清空前的旧进度写回；未清空时，同一旅程的多个标签页仍以最后一次保存为准。
 
 通关后可以选择“留在本章，继续探索支线”，保留已有机关、发现与收藏；即使尚未离开灯塔就刷新，也会恢复自由探索。补全后再回灯塔可更新收藏记录。
 
-旧 `foldlight-v1` / `foldlight-v2` / `foldlight-v3` 仅迁移章节解锁和航记数量。V4 地图、发现事件与机关已变化，旧检查点和旧支线完成标记不会直接套用到新地图，迁移后从相应章节起点继续。存档不跨设备、不跨站点同步；禁用本地存储时仍可游玩。分享 HTML 文件不会分享你的存档。
+首次启用 4.1.0 的新存档目录时，会迁入有效的 `foldlight-v4` 存档及兼容检查点。旧 `foldlight-v1` / `foldlight-v2` / `foldlight-v3` 仍仅迁移章节解锁和航记数量；旧地图检查点和旧支线完成标记不会直接套用到 V4 地图，迁移后从相应章节起点继续。
+
+新存档使用 `foldlight:active-journey` 记录当前旅程标识，并存放在 `foldlight:journey:<generation>` 中；游戏存档数据 schema 仍为 4。清空会建立新的旅程标记，阻止再次从旧格式导入进度。即使清空前打开的旧版本页面后来又写入 `foldlight-v4`，也不会让旧旅程重新出现；升级后请刷新或关闭这些旧页面。
 
 ## 部署与复制
 

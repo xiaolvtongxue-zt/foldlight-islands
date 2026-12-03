@@ -6,6 +6,7 @@ import { createWorld } from './world';
 import { createQuestProp, createPuzzleProp, createClueProp } from './quest-art';
 import { applyPuzzleMove, resetPuzzle, puzzleState, measureBalance } from './puzzles';
 import { puzzleMarkup, escapeHTML } from './puzzle-view';
+import { createJourneyStore, ACTIVE_JOURNEY_KEY } from './storage';
 import type { Tile, Puzzle } from './types';
 import './style.css';
 
@@ -28,9 +29,12 @@ let audio:AudioContext|undefined;
 function note(frequency=440){if(!sound)return;try{audio??=new AudioContext();void audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=frequency;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.065,audio.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.6);o.start();o.stop(audio.currentTime+.65);}catch{/* Audio is optional. */}}
 interface Resume {level:number; state:GameState; visited:string[]; elapsed:number; postWinExploring?:boolean;}
 interface Save {version:4; unlocked:number; current:number; memories:number[]; sideQuests:boolean[]; resume?:Resume;}
-let save:Save={version:4,unlocked:0,current:0,memories:levels.map(()=>0),sideQuests:levels.map(()=>false)};
+const freshSave=():Save=>({version:4,unlocked:0,current:0,memories:levels.map(()=>0),sideQuests:levels.map(()=>false)});
+let save=freshSave(),journeyStale=false;
+let journeyStore:ReturnType<typeof createJourneyStore>|undefined;
 try {
- const raw=JSON.parse(localStorage.getItem('foldlight-v4')||localStorage.getItem('foldlight-v3')||localStorage.getItem('foldlight-v2')||localStorage.getItem('foldlight-v1')||'null');
+ journeyStore=createJourneyStore(localStorage);
+ const raw=JSON.parse(journeyStore.read()||'null');
  if(raw&&[1,2,3,4].includes(raw.version)&&Number.isInteger(raw.unlocked)){
   save={version:4,unlocked:Math.max(0,Math.min(levels.length,raw.unlocked)),current:Math.max(0,Math.min(levels.length-1,Number.isInteger(raw.current)?raw.current:0)),memories:levels.map((l,i)=>Math.max(0,Math.min(l.nodes.filter(t=>t.kind==='memory').length,Number(raw.memories?.[i])||0))),sideQuests:levels.map((_,i)=>raw.version===4&&raw.sideQuests?.[i]===true)};
   const r=raw.resume;
@@ -43,8 +47,25 @@ try {
   }
  }
 }catch{/* Private or invalid storage starts a new journey. */}
-function persist(){try{localStorage.setItem('foldlight-v4',JSON.stringify(save));}catch{$('save-note').textContent='当前浏览器无法保存进度';}}
-function checkpoint(){if(!started||state.won)return;save.current=levelIndex;save.resume={level:levelIndex,state:structuredClone(state),visited:[...visited],elapsed,postWinExploring};persist();}
+function persist(){
+ if(journeyStale)return false;
+ try{if(!journeyStore)throw new Error('Storage unavailable');if(!journeyStore.write(JSON.stringify(save))){invalidateJourney();return false;}$('save-note').textContent='旅途自动保存';}
+ catch{$('save-note').textContent='当前浏览器无法保存进度';}
+ return true;
+}
+function checkpoint(){if(!started||state.won||journeyStale)return !journeyStale;save.current=levelIndex;save.resume={level:levelIndex,state:structuredClone(state),visited:[...visited],elapsed,postWinExploring};return persist();}
+function ensureCurrentJourney(){
+ if(journeyStale)return false;
+ try{if(journeyStore&&!journeyStore.isCurrent()){invalidateJourney();return false;}}catch{$('save-note').textContent='当前浏览器无法保存进度';}
+ return true;
+}
+function invalidateJourney(message='这个页面已停止保存进度。刷新后会读取新的旅程，旧进度不会覆盖它。'){
+ if(journeyStale)return;
+ journeyStale=true;queue=[];travel=null;pendingWin=false;
+ modal(`<div class="eyebrow">本机进度已更新</div><h2 id="modal-title">需要重新读取旅程</h2><p>${message}</p><button class="primary" id="refresh-journey">刷新并读取新旅程 <span>→</span></button>`);
+ const close=$<HTMLButtonElement>('close-modal');close.disabled=true;close.classList.add('hidden');
+ $('save-note').textContent='旧页面已停止保存';$('refresh-journey').onclick=()=>location.reload();$('refresh-journey').focus();
+}
 let levelIndex=0,level=levels[0],state=initialState(level),started=false,paused=false,graphicsLost=false,pendingWin=false,postWinExploring=false;
 let world:ReturnType<typeof createWorld>,board=new THREE.Group();
 const hitTiles:THREE.Mesh[]=[],tileMeshes=new Map<string,THREE.Mesh>(),items=new Map<string,THREE.Group>();
@@ -118,7 +139,7 @@ function loadLevel(index:number,restore=false){levelIndex=index;level=levels[ind
  postWinExploring=false;
  if(restore&&save.resume?.level===index){state=structuredClone(save.resume.state);visited=new Set(save.resume.visited);visited.add(state.node);elapsed=save.resume.elapsed;folding=foldTarget=state.mode==='2d'?1:0;postWinExploring=save.resume.postWinExploring===true;pendingWin=canFinish(level,state)&&!postWinExploring;world.setLit(postWinExploring);}
  const p=level.nodes.find(n=>n.id===state.node)!;cameraFocus.set(p.x,p.y,p.z);character.position.set(p.x,p.y+.13,p.z);body.rotation.y=0;
- if(started){checkpoint();}updateUI();updateCamera();
+ if(started&&!checkpoint())return;updateUI();updateCamera();
 }
 function toast(message:string,duration=4200){$('toast').textContent=message;$('toast').classList.add('visible');toastUntil=performance.now()+duration;}
 function updateUI(){
@@ -160,28 +181,31 @@ function updateCamera(){
 }
 function toggleView(){overview=!overview;updateCamera();updateUI();canvas.focus();}
 function performInteraction(){
+ if(!ensureCurrentJourney())return;
  if(!started||paused||graphicsLost||travel||pendingWin||state.won||Math.abs(folding-foldTarget)>.01)return;
  const tile=level.nodes.find(n=>n.id===state.node)!;
  if(tile.puzzle&&state.mode==='3d'){const p=level.puzzles?.find(p=>p.id===tile.puzzle);if(p){openPuzzle(p);return;}}
- const previous=state,result=interact(level,state);state=result.state;toast(result.message,7000);if(result.changed){note(660);checkpoint();}updateUI();announceDiscovery(previous);if(state.won)complete();
+ const previous=state,result=interact(level,state);state=result.state;toast(result.message,7000);if(result.changed){note(660);if(!checkpoint())return;}updateUI();announceDiscovery(previous);if(state.won)complete();
  if(tile.clue&&state.mode==='3d'){modal(`<div class="eyebrow">线索已抄入手册</div><h2 id="modal-title">${escapeHTML(tile.clue.title)}</h2><p class="clue-reading">${escapeHTML(tile.clue.text)}</p><p>你可以在任务手册和相关机关面板里重新查看这条记录。</p><button class="primary" id="clue-close">收好笔记 <span>→</span></button>`);$('clue-close').onclick=closeModal;}
 }
 const puzzleHints=new Map<string,number>(),puzzleUndo=new Map<string,number[][]>();
 function openPuzzle(p:Puzzle,focusIndex?:string){
+ if(!ensureCurrentJourney())return;
  const key=`${level.id}:${p.id}`,history=puzzleUndo.get(key)??[];
  modal(puzzleMarkup(p,level,state,puzzleHints.get(key)??0,history.length>0),true);
  document.querySelectorAll<HTMLButtonElement>('[data-puzzle-move]').forEach(button=>button.onclick=()=>{
   const next=applyPuzzleMove(level,state,p.id,Number(button.dataset.puzzleMove));
   if(next===state)return;
-  const previous=state;history.push(puzzleState(p,state));puzzleUndo.set(key,history);state=next;checkpoint();updateUI();announceDiscovery(previous);note(state.flags.includes(p.reward)?880:390);openPuzzle(p,button.dataset.puzzleMove);
+  const previous=state;history.push(puzzleState(p,state));puzzleUndo.set(key,history);state=next;if(!checkpoint())return;updateUI();announceDiscovery(previous);note(state.flags.includes(p.reward)?880:390);openPuzzle(p,button.dataset.puzzleMove);
  });
- $('puzzle-reset').onclick=()=>{const next=resetPuzzle(level,state,p.id);if(next!==state){history.push(puzzleState(p,state));puzzleUndo.set(key,history);state=next;checkpoint();updateUI();}openPuzzle(p);};
- $('puzzle-undo').onclick=()=>{const previous=history.pop();if(previous&&!state.flags.includes(p.reward)){state={...state,puzzles:{...state.puzzles,[p.id]:previous},interactions:state.interactions+1};checkpoint();updateUI();}openPuzzle(p);};
+ $('puzzle-reset').onclick=()=>{const next=resetPuzzle(level,state,p.id);if(next!==state){history.push(puzzleState(p,state));puzzleUndo.set(key,history);state=next;if(!checkpoint())return;updateUI();}openPuzzle(p);};
+ $('puzzle-undo').onclick=()=>{const previous=history.pop();if(previous&&!state.flags.includes(p.reward)){state={...state,puzzles:{...state.puzzles,[p.id]:previous},interactions:state.interactions+1};if(!checkpoint())return;updateUI();}openPuzzle(p);};
  $('puzzle-hint').onclick=()=>{puzzleHints.set(key,Math.min(p.hints.length,(puzzleHints.get(key)??0)+1));openPuzzle(p);$('puzzle-hint').focus();};
  $('puzzle-close').onclick=closeModal;
  if(focusIndex)document.querySelector<HTMLButtonElement>(`[data-puzzle-move="${focusIndex}"]`)?.focus();
 }
 function journal(){
+ if(!ensureCurrentJourney())return;
  const taskRows=visibleTasks().map(t=>`<div class="quest-row ${taskComplete(t,state)?'done':''}"><b>${taskComplete(t,state)?'✓':'○'}</b><div><small>${t.required?'主线委托':'可选支线'}</small><p>${t.label}</p></div></div>`).join('');
  const bag=level.nodes.filter(t=>t.collect&&state.flags.includes(t.collect)).map(t=>t.label||t.interaction?.title||({parcel:'邮包 / 材料',shell:'海岸收藏'}[t.kind as string]||'旅途物品'));
  const clues=level.nodes.filter(t=>t.clue&&state.clues?.includes(t.clue.id));
@@ -201,7 +225,7 @@ function arrive(id:string){
  const title=t.clue?.title??level.puzzles?.find(p=>p.id===t.puzzle)?.title??t.interaction?.title;
  if(title&&!queue.length)toast(`${title} · ${canUseInteraction(t)?'按 E 或点击互动按钮':t.interaction?.allowedMode==='2d'?'折成 2D 观察':'展开 3D 后可互动'}`,3500);
  if(id===level.goal&&!state.won)toast(getObjective(level,state));
- checkpoint();updateUI();if(state.won)complete();else step();
+ if(!checkpoint())return;updateUI();if(state.won)complete();else step();
 }
 function fold(){if(!started||paused||graphicsLost||pendingWin||travel||state.won||Math.abs(folding-foldTarget)>.01)return;queue=[];state=toggle(state);foldTarget=state.mode==='2d'?1:0;if(reduced){folding=foldTarget;updateCamera();}note(state.mode==='2d'?392:523);updateUI();cursor.visible=false;
  if(canFinish(level,state)){pendingWin=true;}checkpoint();
@@ -211,32 +235,60 @@ function direction(dir:string){if(!started||paused||graphicsLost||pendingWin||tr
  if(state.mode==='2d'&&axis==='z'){toast('这条路通向空间深处。先展开 3D。',2200);return;}
  const options=neighbors(level,state).map(id=>level.nodes.find(t=>t.id===id)!).filter(t=>(t[axis]-p[axis])*sign>.1).sort((a,b)=>Math.abs(a[axis]-p[axis])-Math.abs(b[axis]-p[axis]));if(options[0])moveTo(options[0].id);else toast('前方没有可走的路。观察断桥，或切换视角。',2200);
 }
-function reset(){modal('<div class="eyebrow">重新出发</div><h2 id="modal-title">重走这一章？</h2><p>本章的位置、机关和收集进度将重新开始。已解锁的章节和通关收藏记录仍会保留。</p><button class="secondary" id="reset-cancel">保留进度，继续探索</button><button class="primary" id="reset-confirm">重走本章 <span>↺</span></button>');$('reset-cancel').onclick=closeModal;$('reset-confirm').onclick=()=>{closeModal();loadLevel(levelIndex);toast('回到了这一章的起点。');};}
-function start(index=0,restore=false){started=true;paused=false;$('intro').classList.add('hidden');$('hud').classList.remove('hidden');closeModal();loadLevel(index,restore);canvas.focus();toast(level.description,6500);}
+function reset(){if(!ensureCurrentJourney())return;modal('<div class="eyebrow">重新出发</div><h2 id="modal-title">重走这一章？</h2><p>本章的位置、机关和收集进度将重新开始。已解锁的章节和通关收藏记录仍会保留。</p><button class="secondary" id="reset-cancel">保留进度，继续探索</button><button class="primary" id="reset-confirm">重走本章 <span>↺</span></button>');$('reset-cancel').onclick=closeModal;$('reset-confirm').onclick=()=>{closeModal();loadLevel(levelIndex);toast('回到了这一章的起点。');};}
+function start(index=0,restore=false){if(!ensureCurrentJourney())return;started=true;paused=false;$('intro').classList.add('hidden');$('hud').classList.remove('hidden');closeModal();loadLevel(index,restore);if(journeyStale)return;canvas.focus();toast(level.description,6500);}
 let focusBefore:HTMLElement|null=null;
 function modal(html:string,wide=false){focusBefore=document.activeElement as HTMLElement;paused=true;queue=[];$('modal-content').innerHTML=html;$('modal').classList.remove('hidden');document.querySelector('.modal-card')!.classList.toggle('wide',wide);$('close-modal').focus();}
-function closeModal(){paused=false;$('modal').classList.add('hidden');if(started)canvas.focus();else focusBefore?.focus();lastTime=performance.now();}
+function closeModal(){if(journeyStale)return;paused=false;$('modal').classList.add('hidden');if(started)canvas.focus();else focusBefore?.focus();lastTime=performance.now();}
 function complete(){
  postWinExploring=false;
- queue=[];world.setLit(true);save.unlocked=Math.max(save.unlocked,levelIndex+1);save.memories[levelIndex]=Math.max(save.memories[levelIndex],state.memories.length);save.sideQuests[levelIndex] ||=level.tasks.filter(t=>!t.required).every(t=>taskComplete(t,state));save.current=Math.min(levels.length-1,levelIndex+1);delete save.resume;persist();note(1046);
+ queue=[];world.setLit(true);save.unlocked=Math.max(save.unlocked,levelIndex+1);save.memories[levelIndex]=Math.max(save.memories[levelIndex],state.memories.length);save.sideQuests[levelIndex] ||=level.tasks.filter(t=>!t.required).every(t=>taskComplete(t,state));save.current=Math.min(levels.length-1,levelIndex+1);delete save.resume;if(!persist())return;note(1046);
  const final=levelIndex===levels.length-1;
  modal(`<div class="win-symbol">☼</div><div class="eyebrow">${final?'八座灯塔，连成一条归途':'一盏灯，照亮一段归途'}</div><h2 id="modal-title">${final?'谢谢你，灯塔信使。':level.title+' · 已点亮'}</h2><p>${final?'你送达了远方的信，唤醒水闸、星图与灯塔。群岛上的人，会记得你的到来。':'主线已完成。可以留在本章，继续寻找隐藏支路、居民委托与航记。'}</p><div class="win-stats"><span><strong>${state.moves}</strong>行走步数</span><span><strong>${state.interactions}</strong>互动次数</span><span><strong>${state.memories.length} / ${visibleNodes().filter(n=>n.kind==='memory').length}</strong>海岛航记</span></div><button class="primary" id="next">${final?'回看群岛':'前往下一章'} <span>→</span></button><button class="text-button" id="replay">重游与补全收藏 <span>↺</span></button>`);
  $('replay').insertAdjacentHTML('beforebegin','<button class="secondary" id="explore-after-win">留在本章，继续探索支线</button>');
  $('explore-after-win').onclick=()=>{state={...state,won:false};postWinExploring=true;closeModal();checkpoint();updateUI();toast('灯塔已亮，仍可带着现有进度探索支路。补全后回灯塔更新收藏记录。');};
  $('next').onclick=()=>{if(!final)start(levelIndex+1);else chapters();};$('replay').onclick=()=>start(levelIndex);
 }
-function settings(){modal(`<div class="eyebrow">留一点时间，听一听海</div><h2 id="modal-title">旅途手册</h2><div class="settings-row"><span>交互音效</span><button id="opt-sound">${sound?'已开启':'已关闭'}</button></div><div class="settings-row"><span>画面质量</span><button id="opt-quality">${quality?'精细':'轻盈'}</button></div><div class="settings-row"><span>减少动态效果</span><button id="opt-motion">${reduced?'已开启':'已关闭'}</button></div><div class="help-grid"><span>点击石板<br/>在当前维度自动寻路</span><span>空格 / 下方按钮<br/>折叠或展开世界</span><span>WASD / 方向键<br/>左右与前后单步行走</span><span>E 互动 · J 任务手册<br/>V 全图 · M 地图 · H 提示</span></div><p>3D 可以走向纵深；2D 会连起金色断桥。收集灯芯，并在 3D 抵达灯塔圆环。走到居民或机关旁，按 E 互动。主线委托决定灯塔能否点亮；支线与航记是可选探索奖励。青绿栏杆是固定边界，金色栏杆需要完成机关条件。</p><button class="primary" id="resume">${started?'继续旅程':'返回群岛'} <span>→</span></button>`);
+function settings(){if(!ensureCurrentJourney())return;modal(`<div class="eyebrow">留一点时间，听一听海</div><h2 id="modal-title">旅途手册</h2><div class="settings-row"><span>交互音效</span><button id="opt-sound">${sound?'已开启':'已关闭'}</button></div><div class="settings-row"><span>画面质量</span><button id="opt-quality">${quality?'精细':'轻盈'}</button></div><div class="settings-row"><span>减少动态效果</span><button id="opt-motion">${reduced?'已开启':'已关闭'}</button></div><div class="help-grid"><span>点击石板<br/>在当前维度自动寻路</span><span>空格 / 下方按钮<br/>折叠或展开世界</span><span>WASD / 方向键<br/>左右与前后单步行走</span><span>E 互动 · J 任务手册<br/>V 全图 · M 地图 · H 提示</span></div><p>3D 可以走向纵深；2D 会连起金色断桥。收集灯芯，并在 3D 抵达灯塔圆环。走到居民或机关旁，按 E 互动。主线委托决定灯塔能否点亮；支线与航记是可选探索奖励。青绿栏杆是固定边界，金色栏杆需要完成机关条件。</p><button class="primary" id="resume">${started?'继续旅程':'返回群岛'} <span>→</span></button>`);
+ $('resume').insertAdjacentHTML('beforebegin','<section class="save-management"><h3>本机旅程</h3><p>进度保存在当前浏览器，不随魔搭账号同步。清空后会从第一章重新开始，不影响其他访客。</p><button class="secondary danger-button" id="clear-progress">清空本机全部进度</button></section>');
+ $('clear-progress').onclick=confirmClearProgress;
  $('opt-sound').onclick=()=>{toggleSound();$('opt-sound').textContent=sound?'已开启':'已关闭';};$('opt-quality').onclick=()=>{quality=!quality;renderer.setPixelRatio(quality?Math.min(devicePixelRatio,1.7):1);renderer.shadowMap.enabled=quality;scene.traverse(o=>{if(o instanceof THREE.Mesh){for(const m of Array.isArray(o.material)?o.material:[o.material])m.needsUpdate=true;}});resize();$('opt-quality').textContent=quality?'精细':'轻盈';};$('opt-motion').onclick=()=>{reduced=!reduced;$('opt-motion').textContent=reduced?'已开启':'已关闭';};$('resume').onclick=closeModal;
 }
-function chapters(){modal(`<div class="eyebrow">八片海域，一段归途</div><h2 id="modal-title">群岛航记</h2>${levels.map((l,i)=>`<button class="chapter-choice" data-chapter="${i}" ${i>save.unlocked?'disabled':''}><b>0${i+1}</b><span>${l.title}</span><small>${i<save.unlocked?'已点亮 '+`✧${save.memories[i]} ${save.sideQuests[i]?'✓':''}`:i>save.unlocked?'尚未抵达':'继续探索'}</small></button>`).join('')}<p>完成当前章节，下一座群岛就会向你开放。<br/>已完成的章节可以随时重游。</p>`);document.querySelectorAll<HTMLButtonElement>('[data-chapter]').forEach(b=>b.onclick=()=>{const index=Number(b.dataset.chapter);if(started&&index===levelIndex&&!state.won)closeModal();else start(index,save.resume?.level===index);});}
+function confirmClearProgress(){
+ if(!ensureCurrentJourney())return;
+ modal('<div class="eyebrow">重新开始一段旅程</div><h2 id="modal-title">清空本机全部进度？</h2><p>这会删除当前浏览器中本游戏的全部章节解锁、通关记录、收藏、隐藏区域、机关状态和旧版存档，且无法撤销。</p><p>其他已打开的新版游戏页面会停止保存并提示刷新。其他访客的进度不受影响。</p><button class="secondary" id="clear-progress-cancel">保留进度，返回手册</button><button class="primary danger-button" id="clear-progress-confirm">确认清空，从第一章开始</button>');
+ $('clear-progress-cancel').onclick=settings;$('clear-progress-confirm').onclick=clearAllProgress;$('clear-progress-cancel').focus();
+}
+function clearAllProgress(){
+ if(!ensureCurrentJourney())return;
+ let resetCommitted=false;
+ try{
+  if(!journeyStore)throw new Error('Storage unavailable');
+  const result=journeyStore.reset();
+  if(result.status==='stale'){invalidateJourney();return;}
+  resetCommitted=true;
+  save=freshSave();started=false;puzzleHints.clear();puzzleUndo.clear();closeModal();loadLevel(0);
+  $('hud').classList.add('hidden');$('intro').classList.remove('hidden');$('continue').classList.add('hidden');$('save-note').textContent='本机进度已清空';$('start').focus();
+  if(result.cleanupComplete)toast('本机全部进度已清空，可以从第一章重新出发。',6500);
+  else{modal('<div class="eyebrow">新旅程已准备好</div><h2 id="modal-title">旅程已重置</h2><p>浏览器未能删除部分旧存档。这些记录已隔离，不会恢复到新旅程。</p><button class="primary" id="clear-partial-close">返回群岛</button>');$('clear-partial-close').onclick=closeModal;}
+ }catch{
+  if(resetCommitted){invalidateJourney('进度已清空，但页面未能重新加载场景。请刷新后开启新旅程。');return;}
+  try{if(journeyStore&&!journeyStore.isCurrent()){invalidateJourney('清空过程未能完成核对。这个页面已停止保存，请刷新后读取本机最新进度。');return;}}
+  catch{invalidateJourney('浏览器暂时无法读取存档，无法确认清空结果。这个页面已停止保存，请刷新后核对。');return;}
+  modal('<div class="eyebrow">本机存档无法访问</div><h2 id="modal-title">暂时无法清空</h2><p>浏览器未允许清理存档，原有进度仍保留。请检查本站的存储权限后再试。</p><button class="primary" id="clear-error-close">返回旅程</button>');$('clear-error-close').onclick=closeModal;
+ }
+}
+function chapters(){if(!ensureCurrentJourney())return;modal(`<div class="eyebrow">八片海域，一段归途</div><h2 id="modal-title">群岛航记</h2>${levels.map((l,i)=>`<button class="chapter-choice" data-chapter="${i}" ${i>save.unlocked?'disabled':''}><b>0${i+1}</b><span>${l.title}</span><small>${i<save.unlocked?'已点亮 '+`✧${save.memories[i]} ${save.sideQuests[i]?'✓':''}`:i>save.unlocked?'尚未抵达':'继续探索'}</small></button>`).join('')}<p>完成当前章节，下一座群岛就会向你开放。<br/>已完成的章节可以随时重游。</p>`);document.querySelectorAll<HTMLButtonElement>('[data-chapter]').forEach(b=>b.onclick=()=>{const index=Number(b.dataset.chapter);if(started&&index===levelIndex&&!state.won)closeModal();else start(index,save.resume?.level===index);});}
 function toggleSound(){sound=!sound;$('sound').innerHTML=sound?'♫':'♫<span class="off-dot"></span>';$('sound').setAttribute('aria-label',sound?'关闭声音':'开启声音');note();}
 function hint(){
+ if(!ensureCurrentJourney())return;
  const p=level.puzzles?.find(p=>!state.flags.includes(p.reward)&&visibleNodes().some(t=>t.puzzle===p.id&&knownMarker(t)));
  const messages=[level.hints[0]??'留意支路里的记录和机关。',p?`${p.title}：${p.hints[0]}`:(level.hints[1]??getObjective(level,state)),hintIndex>=2?getHint(level,state,2):''];
  modal(`<div class="eyebrow">由你决定，看到哪一步</div><h2 id="modal-title">给旅途一点灵感</h2><p>${escapeHTML(getObjective(level,state))}</p>${messages.slice(0,hintIndex+1).map((m,i)=>`<div class="hint-reveal"><small>${['观察方向','推理思路','下一步建议'][i]}</small><p>${escapeHTML(m)}</p></div>`).join('')}<p>走到机关前按 E，可查看这个机关专属的三层提示。已读笔记保存在任务手册中。</p><button class="secondary" id="hint-more" ${hintIndex>=2?'disabled':''}>再展开一层提示 ${Math.min(3,hintIndex+1)} / 3</button><button class="primary" id="hint-close">继续想一想 <span>→</span></button>`);
  $('hint-more').onclick=()=>{hintIndex=Math.min(2,hintIndex+1);hint();};$('hint-close').onclick=closeModal;
 }
 function atlas(){
+ if(!ensureCurrentJourney())return;
  const e=escapeHTML,w=900,h=Math.max(280,Math.min(650,900*bounds.d/bounds.w));
  const xy=(t:Tile)=>[35+(t.x-bounds.x+bounds.w/2)/bounds.w*(w-70),35+(t.z-bounds.z+bounds.d/2)/bounds.d*(h-70)];
  let svg='';
@@ -266,9 +318,11 @@ window.addEventListener('keydown',e=>{if(e.key==='Tab'&&paused){const buttons=[.
  const map:Record<string,string>={ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'};
  if(map[e.key])direction(map[e.key]);else if(!e.repeat){if(e.key===' ')fold();if(e.key.toLowerCase()==='r')reset();if(e.key.toLowerCase()==='h')hint();if(e.key.toLowerCase()==='e')performInteraction();if(e.key.toLowerCase()==='j')journal();if(e.key.toLowerCase()==='v')toggleView();if(e.key.toLowerCase()==='m')atlas();}
 });
-document.addEventListener('visibilitychange',()=>{lastTime=performance.now();if(document.hidden){void audio?.suspend();}else if(sound){void audio?.resume();}});
+document.addEventListener('visibilitychange',()=>{lastTime=performance.now();if(document.hidden){void audio?.suspend();}else{ensureCurrentJourney();if(sound)void audio?.resume();}});
+window.addEventListener('focus',()=>ensureCurrentJourney());
+window.addEventListener('storage',e=>{if(e.key===ACTIVE_JOURNEY_KEY||e.key===null)ensureCurrentJourney();});
 $('start').onclick=()=>start(0);$('continue').onclick=()=>start(Math.min(save.resume?.level??save.current,save.unlocked,levels.length-1),true);if(save.unlocked>0||save.current>0||save.resume)$('continue').classList.remove('hidden');
-$('fold').onclick=()=>{fold();canvas.focus();};$('hint').onclick=hint;$('reset').onclick=reset;$('sound').onclick=toggleSound;$('settings').onclick=settings;$('close-modal').onclick=closeModal;$('chapters').onclick=chapters;$('journal').onclick=journal;$('interact').onclick=performInteraction;$('view-toggle').onclick=toggleView;
+$('fold').onclick=()=>{fold();if(!journeyStale)canvas.focus();};$('hint').onclick=hint;$('reset').onclick=reset;$('sound').onclick=toggleSound;$('settings').onclick=settings;$('close-modal').onclick=closeModal;$('chapters').onclick=chapters;$('journal').onclick=journal;$('interact').onclick=performInteraction;$('view-toggle').onclick=toggleView;
 $('mini-map').onclick=atlas;
 $('map-open').onclick=atlas;
 $('zoom-in').onclick=()=>{zoom=Math.min(1.55,zoom+.12);updateCamera();};$('zoom-out').onclick=()=>{zoom=Math.max(.8,zoom-.12);updateCamera();};$('camera-reset').onclick=()=>{zoom=1;orbitAngle=0;cameraFocus.copy(character.position);updateCamera();};
@@ -292,6 +346,6 @@ function frame(now:number){requestAnimationFrame(frame);const dt=Math.min((now-l
  renderer.render(scene,camera);
  character.position.z=actualDepth;
 }
-loadLevel(0);resize();$('loading').classList.add('hidden');requestAnimationFrame(frame);
+loadLevel(0);resize();$('loading').classList.add('hidden');requestAnimationFrame(frame);ensureCurrentJourney();
 // Read-only runtime evidence for browser QA, never a gameplay shortcut.
 Object.defineProperty(window,'__foldlight',{get:()=>({level:levelIndex,state:structuredClone(state),overview,visited:visited.size,busy:!!travel||Math.abs(folding-foldTarget)>.01,started,paused,graphicsLost,pendingWin,folding,elapsed,render:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles},nodes:level.nodes.map(t=>{const p=new THREE.Vector3(t.x,t.y+.14,t.z).project(camera);return {id:t.id,x:(p.x+1)/2*innerWidth,y:(1-p.y)/2*innerHeight,kind:t.kind,worldX:t.x,worldZ:t.z,visible:isTileVisible(level,state,t.id),hiddenUntil:t.hiddenUntil};})})});
