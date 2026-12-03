@@ -9,6 +9,7 @@ import { puzzleMarkup, escapeHTML } from './puzzle-view';
 import { createJourneyStore, ACTIVE_JOURNEY_KEY } from './storage';
 import type { Tile, Puzzle } from './types';
 import './style.css';
+import { createGuidanceRuntime, readGuidePreferences, type GuidePreferences } from './guide-runtime';
 
 const $ = <T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=$<HTMLCanvasElement>('scene');
@@ -28,7 +29,7 @@ let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,quality=true,
 let audio:AudioContext|undefined;
 function note(frequency=440){if(!sound)return;try{audio??=new AudioContext();void audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=frequency;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.065,audio.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.6);o.start();o.stop(audio.currentTime+.65);}catch{/* Audio is optional. */}}
 interface Resume {level:number; state:GameState; visited:string[]; elapsed:number; postWinExploring?:boolean;}
-interface Save {version:4; unlocked:number; current:number; memories:number[]; sideQuests:boolean[]; resume?:Resume;}
+interface Save {version:4; unlocked:number; current:number; memories:number[]; sideQuests:boolean[]; resume?:Resume; guide?:GuidePreferences;}
 const freshSave=():Save=>({version:4,unlocked:0,current:0,memories:levels.map(()=>0),sideQuests:levels.map(()=>false)});
 let save=freshSave(),journeyStale=false;
 let journeyStore:ReturnType<typeof createJourneyStore>|undefined;
@@ -37,6 +38,7 @@ try {
  const raw=JSON.parse(journeyStore.read()||'null');
  if(raw&&[1,2,3,4].includes(raw.version)&&Number.isInteger(raw.unlocked)){
   save={version:4,unlocked:Math.max(0,Math.min(levels.length,raw.unlocked)),current:Math.max(0,Math.min(levels.length-1,Number.isInteger(raw.current)?raw.current:0)),memories:levels.map((l,i)=>Math.max(0,Math.min(l.nodes.filter(t=>t.kind==='memory').length,Number(raw.memories?.[i])||0))),sideQuests:levels.map((_,i)=>raw.version===4&&raw.sideQuests?.[i]===true)};
+  save.guide=readGuidePreferences(raw.guide);
   const r=raw.resume;
   if(raw.version===4&&r&&Number.isInteger(r.level)&&levels[r.level]&&r.level<=save.unlocked&&levels[r.level].nodes.some(n=>n.id===r.state?.node)&&['2d','3d'].includes(r.state.mode)&&['flags','collected','memories'].every(k=>Array.isArray(r.state[k])&&r.state[k].every((x:unknown)=>typeof x==='string'))&&['moves','folds','interactions','runeProgress'].every(k=>Number.isFinite(r.state[k])&&r.state[k]>=0)&&!r.state.won){
    const validNodes=new Set(levels[r.level].nodes.map(t=>t.id));
@@ -47,6 +49,8 @@ try {
   }
  }
 }catch{/* Private or invalid storage starts a new journey. */}
+let guidePreferences=readGuidePreferences(save.guide);
+let guidance:ReturnType<typeof createGuidanceRuntime>|undefined;
 function persist(){
  if(journeyStale)return false;
  try{if(!journeyStore)throw new Error('Storage unavailable');if(!journeyStore.write(JSON.stringify(save))){invalidateJourney();return false;}$('save-note').textContent='旅途自动保存';}
@@ -109,7 +113,7 @@ function makeItem(t:Tile){const g=new THREE.Group();g.position.set(t.x,t.y+.65,t
  if(t.kind==='goal'){g.position.y=t.y+.13;const ring=mesh(g,new THREE.TorusGeometry(.44,.045,8,48),materials.gold,[0,.03,0]);ring.rotation.x=Math.PI/2;for(let i=0;i<4;i++){const a=i*Math.PI/2;mesh(g,new THREE.ConeGeometry(.055,.16,6),materials.gold,[Math.cos(a)*.52,.08,Math.sin(a)*.52]);}}
 }
 function disposeBoard(){const geometries=new Set<THREE.BufferGeometry>(),mats=new Set<THREE.Material>();board.traverse(o=>{if(o instanceof THREE.InstancedMesh)o.dispose();if(o instanceof THREE.Mesh){if(o.geometry!==reusableGeo&&o.geometry!==tileGeo)geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])if(!Object.values(materials).includes(m as THREE.MeshStandardMaterial))mats.add(m);}});geometries.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());scene.remove(board);}
-function loadLevel(index:number,restore=false){levelIndex=index;level=levels[index];state=initialState(level);queue=[];travel=null;pendingWin=false;folding=foldTarget=0;elapsed=0;hintIndex=0;hoverId='';cursor.visible=false;zoom=1;orbitAngle=0;overview=false;visited=new Set([level.start]);gateProps.clear();
+function loadLevel(index:number,restore=false){guidance?.restart();levelIndex=index;level=levels[index];state=initialState(level);queue=[];travel=null;pendingWin=false;folding=foldTarget=0;elapsed=0;hintIndex=0;hoverId='';cursor.visible=false;zoom=1;orbitAngle=0;overview=false;visited=new Set([level.start]);gateProps.clear();
  puzzleUndo.clear();
  if(world){scene.remove(world.group);world.dispose();}disposeBoard();board=new THREE.Group();scene.add(board);hitTiles.length=0;tileMeshes.clear();items.clear();discoveryGroups.clear();updateBounds();
  sun.position.set(bounds.x-12,26,bounds.z+12);sun.target.position.set(bounds.x,0,bounds.z);scene.add(sun.target);Object.assign(sun.shadow.camera,{left:-Math.max(18,bounds.w/2),right:Math.max(18,bounds.w/2),top:22,bottom:-22,far:75});sun.shadow.camera.updateProjectionMatrix();
@@ -168,7 +172,7 @@ function updateUI(){
  let svg='';for(const [a,b] of level.edges){if(!isTileVisible(level,state,a)||!isTileVisible(level,state,b))continue;const [x,y]=xy(a),[u,v]=xy(b);svg+=`<path d="M${x} ${y}L${u} ${v}" stroke="${isEdgeOpen(level,state,a,b)?'#a4b3a2':'#bc7955'}" stroke-width="1.4"/>`;}
  for(const [a,b] of level.foldEdges){if(!isTileVisible(level,state,a)||!isTileVisible(level,state,b))continue;const [x,y]=xy(a),[u,v]=xy(b);svg+=`<path d="M${x} ${y}L${u} ${v}" stroke="#c3a168" stroke-width="1" stroke-dasharray="2 3"/>`;}
  for(const t of visibleNodes()){const [x,y]=xy(t.id),known=knownMarker(t);svg+=`<circle data-node="${t.id}" cx="${x}" cy="${y}" r="${t.id===state.node?4.3:known&&(t.puzzle||t.clue||t.interaction)?3:2.4}" fill="${t.id===state.node?'#c67b43':known&&t.puzzle?'#a28b5d':known&&t.clue?'#628ca1':known&&t.interaction?'#569383':visited.has(t.id)?'#8ca392':'#d1d8c9'}" stroke="#fcf9f0" stroke-width=".7"/>`;}
- $('mini-map').innerHTML=svg;$('mini-map').setAttribute('aria-label','展开探索地图');
+ $('mini-map').innerHTML=svg;$('mini-map').setAttribute('aria-label','展开探索地图');guidance?.refresh();
 }
 function updateCamera(){
  const a=innerWidth/innerHeight,smooth=folding*folding*(3-2*folding),wide=overview||!started;
@@ -183,10 +187,11 @@ function toggleView(){overview=!overview;updateCamera();updateUI();canvas.focus(
 function performInteraction(){
  if(!ensureCurrentJourney())return;
  if(!started||paused||graphicsLost||travel||pendingWin||state.won||Math.abs(folding-foldTarget)>.01)return;
+ guidance?.attempt();
  const tile=level.nodes.find(n=>n.id===state.node)!;
  if(tile.puzzle&&state.mode==='3d'){const p=level.puzzles?.find(p=>p.id===tile.puzzle);if(p){openPuzzle(p);return;}}
  const previous=state,result=interact(level,state);state=result.state;toast(result.message,7000);if(result.changed){note(660);if(!checkpoint())return;}updateUI();announceDiscovery(previous);if(state.won)complete();
- if(tile.clue&&state.mode==='3d'){modal(`<div class="eyebrow">线索已抄入手册</div><h2 id="modal-title">${escapeHTML(tile.clue.title)}</h2><p class="clue-reading">${escapeHTML(tile.clue.text)}</p><p>你可以在任务手册和相关机关面板里重新查看这条记录。</p><button class="primary" id="clue-close">收好笔记 <span>→</span></button>`);$('clue-close').onclick=closeModal;}
+ if(tile.clue&&state.mode==='3d'){modal(`<div class="eyebrow">线索已抄入手册</div><h2 id="modal-title">${escapeHTML(tile.clue.title)}</h2><p class="clue-reading">${escapeHTML(tile.clue.text)}</p><p>你可以在任务手册和相关机关面板里重新查看这条记录。</p><button class="primary" id="clue-close">收好笔记 <span>→</span></button>`);$('clue-close').onclick=closeModal;guidance?.clueOpened();}
 }
 const puzzleHints=new Map<string,number>(),puzzleUndo=new Map<string,number[][]>();
 function openPuzzle(p:Puzzle,focusIndex?:string){
@@ -203,6 +208,7 @@ function openPuzzle(p:Puzzle,focusIndex?:string){
  $('puzzle-hint').onclick=()=>{puzzleHints.set(key,Math.min(p.hints.length,(puzzleHints.get(key)??0)+1));openPuzzle(p);$('puzzle-hint').focus();};
  $('puzzle-close').onclick=closeModal;
  if(focusIndex)document.querySelector<HTMLButtonElement>(`[data-puzzle-move="${focusIndex}"]`)?.focus();
+ guidance?.decoratePuzzle(p);
 }
 function journal(){
  if(!ensureCurrentJourney())return;
@@ -227,18 +233,18 @@ function arrive(id:string){
  if(id===level.goal&&!state.won)toast(getObjective(level,state));
  if(!checkpoint())return;updateUI();if(state.won)complete();else step();
 }
-function fold(){if(!started||paused||graphicsLost||pendingWin||travel||state.won||Math.abs(folding-foldTarget)>.01)return;queue=[];state=toggle(state);foldTarget=state.mode==='2d'?1:0;if(reduced){folding=foldTarget;updateCamera();}note(state.mode==='2d'?392:523);updateUI();cursor.visible=false;
+function fold(){if(!started||paused||graphicsLost||pendingWin||travel||state.won||Math.abs(folding-foldTarget)>.01)return;guidance?.attempt();queue=[];state=toggle(state);foldTarget=state.mode==='2d'?1:0;if(reduced){folding=foldTarget;updateCamera();}note(state.mode==='2d'?392:523);updateUI();cursor.visible=false;
  if(canFinish(level,state)){pendingWin=true;}checkpoint();
  if(state.folds===1)toast('远处的断桥在平面里相连了。点击石板，向前走。',4000);
 }
-function direction(dir:string){if(!started||paused||graphicsLost||pendingWin||travel||state.won||Math.abs(folding-foldTarget)>.01)return;const p=level.nodes.find(n=>n.id===state.node)!;const axis=dir==='left'||dir==='right'?'x':'z',sign=dir==='left'||dir==='up'?-1:1;
+function direction(dir:string){if(!started||paused||graphicsLost||pendingWin||travel||state.won||Math.abs(folding-foldTarget)>.01)return;guidance?.attempt();const p=level.nodes.find(n=>n.id===state.node)!;const axis=dir==='left'||dir==='right'?'x':'z',sign=dir==='left'||dir==='up'?-1:1;
  if(state.mode==='2d'&&axis==='z'){toast('这条路通向空间深处。先展开 3D。',2200);return;}
  const options=neighbors(level,state).map(id=>level.nodes.find(t=>t.id===id)!).filter(t=>(t[axis]-p[axis])*sign>.1).sort((a,b)=>Math.abs(a[axis]-p[axis])-Math.abs(b[axis]-p[axis]));if(options[0])moveTo(options[0].id);else toast('前方没有可走的路。观察断桥，或切换视角。',2200);
 }
 function reset(){if(!ensureCurrentJourney())return;modal('<div class="eyebrow">重新出发</div><h2 id="modal-title">重走这一章？</h2><p>本章的位置、机关和收集进度将重新开始。已解锁的章节和通关收藏记录仍会保留。</p><button class="secondary" id="reset-cancel">保留进度，继续探索</button><button class="primary" id="reset-confirm">重走本章 <span>↺</span></button>');$('reset-cancel').onclick=closeModal;$('reset-confirm').onclick=()=>{closeModal();loadLevel(levelIndex);toast('回到了这一章的起点。');};}
 function start(index=0,restore=false){if(!ensureCurrentJourney())return;started=true;paused=false;$('intro').classList.add('hidden');$('hud').classList.remove('hidden');closeModal();loadLevel(index,restore);if(journeyStale)return;canvas.focus();toast(level.description,6500);}
 let focusBefore:HTMLElement|null=null;
-function modal(html:string,wide=false){focusBefore=document.activeElement as HTMLElement;paused=true;queue=[];$('modal-content').innerHTML=html;$('modal').classList.remove('hidden');document.querySelector('.modal-card')!.classList.toggle('wide',wide);$('close-modal').focus();}
+function modal(html:string,wide=false){focusBefore=document.activeElement as HTMLElement;paused=true;queue=[];guidance?.suspend();$('modal-content').innerHTML=html;$('modal').classList.remove('hidden');document.querySelector('.modal-card')!.classList.toggle('wide',wide);$('close-modal').focus();}
 function closeModal(){if(journeyStale)return;paused=false;$('modal').classList.add('hidden');if(started)canvas.focus();else focusBefore?.focus();lastTime=performance.now();}
 function complete(){
  postWinExploring=false;
@@ -249,14 +255,16 @@ function complete(){
  $('explore-after-win').onclick=()=>{state={...state,won:false};postWinExploring=true;closeModal();checkpoint();updateUI();toast('灯塔已亮，仍可带着现有进度探索支路。补全后回灯塔更新收藏记录。');};
  $('next').onclick=()=>{if(!final)start(levelIndex+1);else chapters();};$('replay').onclick=()=>start(levelIndex);
 }
+function guideSettings(){if(!ensureCurrentJourney()||!guidance)return;modal(guidance.settingsMarkup());guidance.bindSettings(()=>{closeModal();guidance?.refresh(true);});}
 function settings(){if(!ensureCurrentJourney())return;modal(`<div class="eyebrow">留一点时间，听一听海</div><h2 id="modal-title">旅途手册</h2><div class="settings-row"><span>交互音效</span><button id="opt-sound">${sound?'已开启':'已关闭'}</button></div><div class="settings-row"><span>画面质量</span><button id="opt-quality">${quality?'精细':'轻盈'}</button></div><div class="settings-row"><span>减少动态效果</span><button id="opt-motion">${reduced?'已开启':'已关闭'}</button></div><div class="help-grid"><span>点击石板<br/>在当前维度自动寻路</span><span>空格 / 下方按钮<br/>折叠或展开世界</span><span>WASD / 方向键<br/>左右与前后单步行走</span><span>E 互动 · J 任务手册<br/>V 全图 · M 地图 · H 提示</span></div><p>3D 可以走向纵深；2D 会连起金色断桥。收集灯芯，并在 3D 抵达灯塔圆环。走到居民或机关旁，按 E 互动。主线委托决定灯塔能否点亮；支线与航记是可选探索奖励。青绿栏杆是固定边界，金色栏杆需要完成机关条件。</p><button class="primary" id="resume">${started?'继续旅程':'返回群岛'} <span>→</span></button>`);
  $('resume').insertAdjacentHTML('beforebegin','<section class="save-management"><h3>本机旅程</h3><p>进度保存在当前浏览器，不随魔搭账号同步。清空后会从第一章重新开始，不影响其他访客。</p><button class="secondary danger-button" id="clear-progress">清空本机全部进度</button></section>');
  $('clear-progress').onclick=confirmClearProgress;
+ $('resume').insertAdjacentHTML('beforebegin','<button class="secondary" id="manual-guide">旅途引导 · 箭头与动作示范</button>');$('manual-guide').onclick=guideSettings;
  $('opt-sound').onclick=()=>{toggleSound();$('opt-sound').textContent=sound?'已开启':'已关闭';};$('opt-quality').onclick=()=>{quality=!quality;renderer.setPixelRatio(quality?Math.min(devicePixelRatio,1.7):1);renderer.shadowMap.enabled=quality;scene.traverse(o=>{if(o instanceof THREE.Mesh){for(const m of Array.isArray(o.material)?o.material:[o.material])m.needsUpdate=true;}});resize();$('opt-quality').textContent=quality?'精细':'轻盈';};$('opt-motion').onclick=()=>{reduced=!reduced;$('opt-motion').textContent=reduced?'已开启':'已关闭';};$('resume').onclick=closeModal;
 }
 function confirmClearProgress(){
  if(!ensureCurrentJourney())return;
- modal('<div class="eyebrow">重新开始一段旅程</div><h2 id="modal-title">清空本机全部进度？</h2><p>这会删除当前浏览器中本游戏的全部章节解锁、通关记录、收藏、隐藏区域、机关状态和旧版存档，且无法撤销。</p><p>其他已打开的新版游戏页面会停止保存并提示刷新。其他访客的进度不受影响。</p><button class="secondary" id="clear-progress-cancel">保留进度，返回手册</button><button class="primary danger-button" id="clear-progress-confirm">确认清空，从第一章开始</button>');
+ modal('<div class="eyebrow">重新开始一段旅程</div><h2 id="modal-title">清空本机全部进度？</h2><p>这会删除当前浏览器中本游戏的全部章节解锁、通关记录、收藏、隐藏区域、机关状态、引导偏好和旧版存档，且无法撤销。</p><p>其他已打开的新版游戏页面会停止保存并提示刷新。其他访客的进度不受影响。</p><button class="secondary" id="clear-progress-cancel">保留进度，返回手册</button><button class="primary danger-button" id="clear-progress-confirm">确认清空，从第一章开始</button>');
  $('clear-progress-cancel').onclick=settings;$('clear-progress-confirm').onclick=clearAllProgress;$('clear-progress-cancel').focus();
 }
 function clearAllProgress(){
@@ -267,7 +275,7 @@ function clearAllProgress(){
   const result=journeyStore.reset();
   if(result.status==='stale'){invalidateJourney();return;}
   resetCommitted=true;
-  save=freshSave();started=false;puzzleHints.clear();puzzleUndo.clear();closeModal();loadLevel(0);
+  save=freshSave();guidePreferences=readGuidePreferences(undefined);guidance?.resetChapter();started=false;puzzleHints.clear();puzzleUndo.clear();closeModal();loadLevel(0);
   $('hud').classList.add('hidden');$('intro').classList.remove('hidden');$('continue').classList.add('hidden');$('save-note').textContent='本机进度已清空';$('start').focus();
   if(result.cleanupComplete)toast('本机全部进度已清空，可以从第一章重新出发。',6500);
   else{modal('<div class="eyebrow">新旅程已准备好</div><h2 id="modal-title">旅程已重置</h2><p>浏览器未能删除部分旧存档。这些记录已隔离，不会恢复到新旅程。</p><button class="primary" id="clear-partial-close">返回群岛</button>');$('clear-partial-close').onclick=closeModal;}
@@ -299,26 +307,26 @@ function atlas(){
  modal(`<div class="eyebrow">${level.title} · ${visited.size} / ${visibleNodes().length} 处已探索</div><h2 id="modal-title">摊开整片海域</h2><p>点击地点，沿当前维度内可达路线行走。跨金色虚线需要折成 2D；棕色道路尚未开放。</p><svg class="full-atlas" viewBox="0 0 ${w} ${h}" aria-label="可交互探索地图">${svg}</svg><div class="map-legend"><span>● 当前位置</span><span>⚙ 机关</span><span>▤ 推理笔记</span><span>◇ 委托</span><span>✧ 航记</span><span>◎ 灯塔</span></div><button class="primary" id="atlas-close">收起海图 <span>→</span></button>`,true);
  const destinations=visibleNodes().filter(t=>knownMarker(t)&&(t.puzzle||t.clue||t.interaction||t.kind==='goal'));
  $('atlas-close').insertAdjacentHTML('beforebegin',`<details class="map-index"><summary>地点索引 · 点击前往</summary><div>${destinations.map(t=>`<button data-destination="${t.id}">${escapeHTML(t.clue?.title??level.puzzles?.find(p=>p.id===t.puzzle)?.title??t.label??t.interaction?.title??'灯塔')}</button>`).join('')}</div></details>`);
- const go=(id:string)=>{closeModal();overview=false;moveTo(id);updateCamera();updateUI();};
+ const go=(id:string)=>{closeModal();guidance?.attempt();overview=false;moveTo(id);updateCamera();updateUI();};
  document.querySelectorAll<HTMLButtonElement>('[data-destination]').forEach(button=>button.onclick=()=>go(button.dataset.destination!));
  document.querySelectorAll<SVGElement>('[data-map-node]').forEach(el=>{el.onclick=()=>go(el.dataset.mapNode!);el.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.stopPropagation();go(el.dataset.mapNode!);}};});$('atlas-close').onclick=closeModal;
 }
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let down={x:0,y:0},dragging=false,dragAngle=0;
 function pick(e:PointerEvent){if(state.mode==='2d'){const candidates=visibleNodes().map(t=>{const v=new THREE.Vector3(t.x,t.y,t.z).project(camera);return {id:t.id,d:Math.hypot((v.x+1)/2*innerWidth-e.clientX,(1-v.y)/2*innerHeight-e.clientY)};}).filter(t=>t.d<24).sort((a,b)=>a.d-b.d);return candidates.find(t=>t.id!==state.node&&route(level,state,t.id)!==null)?.id||candidates[0]?.id;}pointer.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(hitTiles.filter(t=>isTileVisible(level,state,t.userData.node)));const ids=[...new Set(hits.map(h=>h.object.userData.node as string))];return ids.find(id=>id!==state.node&&route(level,state,id)!==null)||ids[0];}
 canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};dragging=true;dragAngle=orbitAngle;canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener('pointerup',e=>{dragging=false;if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>8)return;const id=pick(e);if(id===state.node)performInteraction();else if(id)moveTo(id);});
+canvas.addEventListener('pointerup',e=>{dragging=false;if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>8)return;const id=pick(e);if(id===state.node)performInteraction();else if(id){if(started&&!paused)guidance?.attempt();moveTo(id);}});
 canvas.addEventListener('pointermove',e=>{if(!started||paused)return;if(dragging&&state.mode==='3d'&&Math.abs(e.clientX-down.x)>8){orbitAngle=THREE.MathUtils.clamp(dragAngle-(e.clientX-down.x)*.004,-.65,.65);updateCamera();cursor.visible=false;return;}hoverId=pick(e)||'';canvas.style.cursor=hoverId?'pointer':'default';const t=level.nodes.find(n=>n.id===hoverId);cursor.visible=!!t;if(t)cursor.position.set(t.x,t.y+.14,t.z);});
 canvas.addEventListener('pointercancel',()=>dragging=false);
 canvas.addEventListener('pointerleave',()=>cursor.visible=false);
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=THREE.MathUtils.clamp(zoom-e.deltaY*.0005,.8,1.55);updateCamera();},{passive:false});
-window.addEventListener('keydown',e=>{if(e.key==='Tab'&&paused){const buttons=[...$('modal').querySelectorAll<HTMLElement>('button:not(:disabled),a,input,[tabindex="0"]')];const first=buttons[0],last=buttons.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}return;}
+window.addEventListener('keydown',e=>{if(e.key==='Tab'&&paused){const buttons=[...$('modal').querySelectorAll<HTMLElement>('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),[tabindex="0"]')].filter(el=>el.getClientRects().length);const first=buttons[0],last=buttons.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}return;}
  if(e.key==='Escape'){e.preventDefault();if(paused)closeModal();else settings();return;}if(!started||paused)return;
  if((e.target as HTMLElement).tagName==='BUTTON'&&e.key===' ')return;
  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
  const map:Record<string,string>={ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'};
  if(map[e.key])direction(map[e.key]);else if(!e.repeat){if(e.key===' ')fold();if(e.key.toLowerCase()==='r')reset();if(e.key.toLowerCase()==='h')hint();if(e.key.toLowerCase()==='e')performInteraction();if(e.key.toLowerCase()==='j')journal();if(e.key.toLowerCase()==='v')toggleView();if(e.key.toLowerCase()==='m')atlas();}
 });
-document.addEventListener('visibilitychange',()=>{lastTime=performance.now();if(document.hidden){void audio?.suspend();}else{ensureCurrentJourney();if(sound)void audio?.resume();}});
+document.addEventListener('visibilitychange',()=>{lastTime=performance.now();if(document.hidden){guidance?.suspend();void audio?.suspend();}else{ensureCurrentJourney();if(sound)void audio?.resume();}});
 window.addEventListener('focus',()=>ensureCurrentJourney());
 window.addEventListener('storage',e=>{if(e.key===ACTIVE_JOURNEY_KEY||e.key===null)ensureCurrentJourney();});
 $('start').onclick=()=>start(0);$('continue').onclick=()=>start(Math.min(save.resume?.level??save.current,save.unlocked,levels.length-1),true);if(save.unlocked>0||save.current>0||save.resume)$('continue').classList.remove('hidden');
@@ -330,7 +338,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach(b=>b.onclick=
 document.querySelector('.brand')!.addEventListener('click',e=>{e.preventDefault();if(started)chapters();});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();graphicsLost=true;toast('图形上下文已暂停，恢复后将继续。',20000);});
 canvas.addEventListener('webglcontextrestored',()=>{graphicsLost=false;lastTime=performance.now();toast('画面已恢复。');});
-function frame(now:number){requestAnimationFrame(frame);const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;if(document.hidden||graphicsLost)return;
+function frame(now:number){requestAnimationFrame(frame);const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;if(document.hidden||graphicsLost){guidance?.suspend();return;}
  if(!paused){clockTime+=dt;if(started&&!state.won)elapsed+=dt;
  if(Math.abs(folding-foldTarget)>.001){folding=THREE.MathUtils.damp(folding,foldTarget,6,dt);if(Math.abs(folding-foldTarget)<.005)folding=foldTarget;updateCamera();}
  if(pendingWin&&folding===0){pendingWin=false;state={...state,won:true};updateUI();complete();}
@@ -341,11 +349,13 @@ function frame(now:number){requestAnimationFrame(frame);const dt=Math.min((now-l
  if(toastUntil&&now>toastUntil){$('toast').classList.remove('visible');toastUntil=0;}
  // In the flat projection, depth cannot hide the traveller behind foreground scenery.
  // Restore world depth immediately after drawing so navigation still owns real positions.
+ guidance?.tick(dt);
  const actualDepth=character.position.z;
  if(folding>.9)character.position.z=THREE.MathUtils.lerp(actualDepth,18,(folding-.9)*10);
  renderer.render(scene,camera);
  character.position.z=actualDepth;
 }
+guidance=createGuidanceRuntime({scene,read:()=>({level,state,started,paused,busy:!!travel||Math.abs(folding-foldTarget)>.01,stale:journeyStale,graphicsLost,reduced,folding,visited}),preferences:()=>guidePreferences,savePreferences:next=>{if(!ensureCurrentJourney())return false;guidePreferences=next;save.guide=next;return persist();},settings:guideSettings,journal,hint});
 loadLevel(0);resize();$('loading').classList.add('hidden');requestAnimationFrame(frame);ensureCurrentJourney();
 // Read-only runtime evidence for browser QA, never a gameplay shortcut.
-Object.defineProperty(window,'__foldlight',{get:()=>({level:levelIndex,state:structuredClone(state),overview,visited:visited.size,busy:!!travel||Math.abs(folding-foldTarget)>.01,started,paused,graphicsLost,pendingWin,folding,elapsed,render:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles},nodes:level.nodes.map(t=>{const p=new THREE.Vector3(t.x,t.y+.14,t.z).project(camera);return {id:t.id,x:(p.x+1)/2*innerWidth,y:(1-p.y)/2*innerHeight,kind:t.kind,worldX:t.x,worldZ:t.z,visible:isTileVisible(level,state,t.id),hiddenUntil:t.hiddenUntil};})})});
+Object.defineProperty(window,'__foldlight',{get:()=>({level:levelIndex,state:structuredClone(state),guide:guidance?.snapshot(),overview,visited:visited.size,busy:!!travel||Math.abs(folding-foldTarget)>.01,started,paused,graphicsLost,pendingWin,folding,elapsed,render:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles},nodes:level.nodes.map(t=>{const p=new THREE.Vector3(t.x,t.y+.14,t.z).project(camera);return {id:t.id,x:(p.x+1)/2*innerWidth,y:(1-p.y)/2*innerHeight,kind:t.kind,worldX:t.x,worldZ:t.z,visible:isTileVisible(level,state,t.id),hiddenUntil:t.hiddenUntil};})})});

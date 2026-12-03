@@ -2,9 +2,9 @@
 
 **把世界折起，让远方靠近。**
 
-[在线游玩 · 魔搭](https://www.modelscope.cn/studios/xiaolv/foldlight-islands) · [下载 v4.1.0 游戏与部署包](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases/tag/v4.1.0) · [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [MIT License](LICENSE)
+[在线游玩 · 魔搭](https://www.modelscope.cn/studios/xiaolv/foldlight-islands) · [下载已发布版本](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases) · [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [MIT License](LICENSE)
 
-当前版本为 **4.1.0**，新增带二次确认的本机进度清空与旧标签页隔离。109 项本地测试、GitHub CI、本地及魔搭官方全屏视图的八章主线复测、清空专项均已通过；线上 HTML 与本地产物一致。具体覆盖范围见 [验收记录](docs/validation-report.md)。
+当前源码正在准备 **4.2.0**，增加可选的旅途引导，并保留带二次确认的本机进度清空与旧标签页隔离。本轮引导、重置和重新通关仍需完成验收；此前 4.1.0 的发布与测试结果不代表新版已经通过。线上与下载版本以实际发布页面为准，验证范围见 [验收记录](docs/validation-report.md)。
 
 ![星图花园的弧形海域](docs/images/overview.png)
 
@@ -16,7 +16,7 @@ Foldlight Islands is an open-source exploration puzzle game built with Three.js 
 
 ## 本地开发和单页游玩
 
-无需开发环境也能游玩：下载 [foldlight-islands-v4.1.0.html](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases/download/v4.1.0/foldlight-islands-v4.1.0.html)，双击后用支持 WebGL 2 的浏览器打开。各版本附件见 [Releases](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases)。Static ZIP 可直接解压上传创空间；源码 ZIP 和仓库用于修改与重新构建。
+无需开发环境也能游玩：从 [Releases](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases) 选择已发布的单 HTML，双击后用支持 WebGL 2 的浏览器打开。4.2.0 的计划文件名为 `foldlight-islands-v4.2.0.html`，完成验收与发布后提供。Static ZIP 可直接解压上传创空间；源码 ZIP 和仓库用于修改与重新构建。
 
 需要 Node.js 22 或更高的兼容版本、npm，以及支持 WebGL 2 的现代浏览器。开发依赖已记录在锁文件中。
 
@@ -81,6 +81,16 @@ npm run preview
 
 水闸需要往返同一阀门切换高低水位；星图顺序见碑文，按错会重置当轮符文进度。可选支线与航记不阻碍主线通关。每篇航记记录一段具体的人物与地点故事，可在任务手册重读。无需跳跃或拼反应，错误路线不会扣除生命，可随时重来。
 
+## 可选的旅途引导
+
+在设置中打开“旅途引导”，勾选“启用旅途引导”后，路线箭头、目标标记与半透明信使会示范当前可走的一步。你仍需亲自移动、切换 2D/3D、与人物互动和操作机关；引导不会替你领取物品或完成任务。
+
+可以选择跟随主线、当前已显示的委托，或主动寻找隐藏区域的公开调查入口。发现前的隐藏岛不会提前加入地图或寻路。开启减少动态后，信使示范改为静态标记。
+
+六类机关都可主动查看当前局面的下一次点击；“机关持续逐步指引”默认关闭，单独勾选后才持续显示具体操作。操作错误、撤销、复原或重新进入面板后，会根据当前状态重新指引。
+
+未启用引导时，可选的停滞提醒只会温和询问：需要至少六次探索尝试和约 90 秒有效尝试时间，最近 20 秒没有新输入就停止累计。菜单、后台与静静思考不累计；提醒不会自动勾选引导。关闭引导可随时回到自由探索。
+
 ## 自动存档与清空进度
 
 进度保存在**当前浏览器、当前站点**的本地存储中，不属于魔搭或 GitHub 账号；登录同一账号也不会跨浏览器、跨设备或跨站点同步。分享 HTML 文件不会分享你的存档。禁用本地存储时仍可游玩，但进度可能无法保留。
@@ -102,6 +112,8 @@ npm run preview
 首次启用 4.1.0 的新存档目录时，会迁入有效的 `foldlight-v4` 存档及兼容检查点。旧 `foldlight-v1` / `foldlight-v2` / `foldlight-v3` 仍仅迁移章节解锁和航记数量；旧地图检查点和旧支线完成标记不会直接套用到 V4 地图，迁移后从相应章节起点继续。
 
 新存档使用 `foldlight:active-journey` 记录当前旅程标识，并存放在 `foldlight:journey:<generation>` 中；游戏存档数据 schema 仍为 4。清空会建立新的旅程标记，阻止再次从旧格式导入进度。即使清空前打开的旧版本页面后来又写入 `foldlight-v4`，也不会让旧旅程重新出现；升级后请刷新或关闭这些旧页面。
+
+4.2.0 的引导偏好随当前旅程保存。旧存档缺少引导设置时默认关闭；单关重来保留偏好，全清空同时恢复未启用引导的新旅程。旧标签页不能通过修改引导设置绕过存档隔离，刷新后才可继续。
 
 ## 部署与复制
 
@@ -139,6 +151,8 @@ docker run --rm -p 7860:7860 foldlight-islands
 - `src/puzzles.ts`：六类机关规则、面板状态和解法验证。
 - `src/world.ts`：原创程序化建筑、岛屿、海面和装饰。
 - `src/main.ts`：渲染、输入、相机、UI、声音和存档。
+- `src/guidance.ts`：主线、委托及隐藏发现的下一步规划。
+- `src/guide-runtime.ts`、`guide-ui.ts`、`guide-view.ts`、`guide-session.ts`：引导设置、界面、示范渲染和停滞邀请。
 - `docs/`：调研、美术设计与部署依据。
 
 使用 3dviz-pro-max 的构造、光照、海岸探索及模型审阅指导；具体参考和自创部分见 [设计规范](docs/design-system.md)。模型、贴图替代材质、角色与关卡由本项目程序化构造，没有打包第三方模型或纹理资产。

@@ -1,6 +1,6 @@
 {
   "name": "foldlight-islands",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "description": "An open-source 2D/3D exploration puzzle game with eight handcrafted chapters, built with Three.js and TypeScript.",
   "license": "MIT",
   "repository": {

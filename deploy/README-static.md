@@ -11,7 +11,7 @@ tags:
 
 # 折光群岛 · Foldlight Islands
 
-本说明对应 **4.1.0**，包含带二次确认的本机进度清空与旧标签页隔离。
+本说明对应 **4.2.0**，包含可选的路线与机关引导、带二次确认的本机进度清空与旧标签页隔离。
 
 一款原创的 2D / 3D 海岛探索解谜游戏。你是一位灯塔信使，在八章不同形态的海域中穿行，推理六类机关，发现地图之外的区域，把散落的灯芯送回海上。
 
@@ -54,6 +54,12 @@ tags:
 
 电路会翻转相邻灯片，镜面改变真实光线方向，门牌结合分散笔记推理；齿轮推动联动刻度环，天平需要配合重量与力臂，管路必须接通且不漏水。蓝灰色书页可按 E 阅读，记录收入手册。每个机关提供观察、推理方向、具体帮助三层提示，只有点击后才逐层揭示。无需跳跃或拼反应。
 
+## 可选的旅途引导
+
+设置中的“旅途引导”默认关闭。勾选后可看到路线箭头、目标标记和半透明信使示范，并选择主线、已显示的委托或主动寻找隐藏区域。示范不替你移动、切换维度、领取奖励或操作机关；减少动态时使用静态标记。
+
+机关面板支持主动查看下一次点击；“机关持续逐步指引”需单独勾选，六类机关都会根据当前局面重新计算。停滞邀请不会自动启用引导：菜单、后台和长时间没有探索输入时不累计，选择暂不需要后本章不再邀请。
+
 ## 自动存档与清空进度
 
 自动存档记录最近到达的地点、维度、永久发现标记、机关面板与任务状态、背包、符文顺序、已读笔记和已探索地点。通过首页“继续上次的旅程”可恢复最近检查点。章节菜单可继续已有检查点的旅程，也能重游已解锁章节。
@@ -66,13 +72,15 @@ tags:
 
 存档采用 `foldlight:active-journey` 和 `foldlight:journey:<generation>`，数据 schema 仍为 4。清空仅影响当前浏览器的这个游戏站点，不影响其他设备、站点或账号数据。
 
+引导偏好也保存在当前旅程中。旧存档缺少设置时默认关闭；单关重来保留偏好，全清空恢复未勾选。失效的旧标签页不能通过引导设置写回旧进度。
+
 ## 魔搭 Static 发布
 
 创建 Static 类型创空间，将本目录中的 `index.html`、`ms_deploy.json`、`README.md` 和 `THIRD_PARTY_NOTICES.txt` 放在空间仓库根目录。不要再套一层 `modelscope-static` 文件夹。平台不执行构建步骤。
 
 项目创空间：[折光群岛 · Foldlight Islands](https://www.modelscope.cn/studios/xiaolv/foldlight-islands)。
 
-完整源码、MIT 许可、开发说明与验收报告：[GitHub · foldlight-islands](https://github.com/xiaolvtongxue-zt/foldlight-islands)。[下载 v4.1.0 离线 HTML 与部署包](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases/tag/v4.1.0)。
+完整源码、MIT 许可、开发说明与验收报告：[GitHub · foldlight-islands](https://github.com/xiaolvtongxue-zt/foldlight-islands)。各版本离线 HTML 与部署包见 [GitHub Releases](https://github.com/xiaolvtongxue-zt/foldlight-islands/releases)；本版本附件名称使用 `v4.2.0`。
 
 `ms_deploy.json` 按 2026-12-03 的官方 schema 配置。复制部署时，资源和基础镜像可用性以平台显示为准；选择 Static 并将本目录文件放在仓库根部。上线后可通过实际游戏页面检查 WebGL、触控、声音和自动存档。
 

@@ -1,216 +1,869 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "project": "Foldlight Islands",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "saveSchemaVersion": 4,
   "verifiedDate": "2026-12-03",
-  "status": "local_and_cloud_passed",
+  "status": "local_passed_cloud_pending",
   "localArtifact": {
-    "htmlBytes": 740767,
-    "htmlSha256": "517f88ef8076deb0fcc8bbc317d94a6a4d140e21e670c6d41840d281c515098c"
+    "buildCommand": "npm run build",
+    "typecheckAndBuildPassed": true,
+    "distributionPackageIntegrityStatus": "pending_final_package"
   },
   "deployment": {
     "platform": "ModelScope Static",
     "studioUrl": "https://www.modelscope.cn/studios/xiaolv/foldlight-islands",
     "gameUrl": "https://xiaolv-foldlight-islands.ms.show/",
-    "version": "4.1.0",
-    "verificationStatus": "passed",
-    "anonymousHttpStatus": 200,
-    "identicalToLocalRelease": true,
-    "cloudHtmlSha256": "517f88ef8076deb0fcc8bbc317d94a6a4d140e21e670c6d41840d281c515098c",
-    "cloudHtmlBytes": 740767,
-    "integrityVerifiedAt": "2026-12-03T04:41:33.311Z",
-    "modelscopeCommit": "0ceb3336"
+    "version": "4.2.0",
+    "verificationStatus": "pending_deployment",
+    "latestPreviouslyVerifiedVersion": "4.1.0",
+    "cloudIntegrityVerified": false,
+    "githubReleaseVerified": false
   },
   "automated": {
     "command": "npm test",
-    "passed": 109,
+    "passed": 192,
     "failed": 0,
     "skipped": 0,
-    "packageCommand": "npm run package",
-    "typecheckBuildAndPackagePassed": true,
+    "durationMs": 22155.7549,
+    "exitCode": 0,
     "abstractQuestStates": 583058,
     "allQuestStatesCanReachWin": true,
     "puzzleInternalStatesVerifiedSeparately": true,
     "storageInterleavingAndFailureCasesPassed": true,
+    "guidance": {
+      "plannerTests": 45,
+      "runtimeIntegrationTests": 10,
+      "allPassed": true,
+      "performance": {
+        "scenarios": 67,
+        "planningStates": 1453,
+        "realCoreActions": 1967,
+        "maximumObservedMs": 86.04,
+        "maximumCachedObservedMs": 1.5,
+        "timingIsMachineDependent": true
+      },
+      "scope": "Eight main journeys, sixteen regular tasks, eight discoveries, eight hidden tasks, all twenty-one puzzle instances after disturbances, invalid targets and state-dependent replanning."
+    },
     "githubCi": {
-      "status": "success",
-      "durationSeconds": 38,
-      "sourceCommit": "95702e983479f25ba9185fa3dc9f39d1ec460dd7",
-      "commitUrl": "https://github.com/xiaolvtongxue-zt/foldlight-islands/commit/95702e983479f25ba9185fa3dc9f39d1ec460dd7",
-      "runUrl": "https://github.com/xiaolvtongxue-zt/foldlight-islands/actions/runs/47036758717"
+      "version": "4.2.0",
+      "status": "pending_publish"
     }
   },
   "browser": {
     "tool": "ego-browser",
-    "localMain": {
+    "localGuidance": {
+      "verificationStatus": "passed",
       "chapters": 8,
-      "actions": 625,
+      "actions": 1458,
       "allCompleted": true,
-      "observedRuntimeErrors": 0
+      "regularTasksCompleted": 16,
+      "hiddenAreasDiscovered": 8,
+      "hiddenTasksCompleted": 8,
+      "distinctPuzzlesSolved": 21,
+      "puzzleKinds": 6,
+      "observedRuntimeErrors": 0,
+      "completionistRun": false,
+      "method": "Actual keyboard, dimension, interaction and puzzle-control actions follow the current live guidance. Each final state was independently checked with taskComplete, canFinish and isPuzzleSolved; task or reward state was not injected.",
+      "startedAt": "2026-12-03T06:59:29.273Z",
+      "finishedAt": "2026-12-03T07:06:46.778Z"
     },
     "localReset": {
       "cancelPreservesProgress": true,
       "resetsToUnstartedFirstChapter": true,
       "continueButtonHidden": true,
       "onlyActiveMarkerRemainsAfterReset": true,
-      "realLegacyVersionWriteIgnored": true,
-      "newCheckpointRestored": true,
-      "allEightCompletedThenCleared": true,
-      "postWinReloadHasNoContinue": true,
       "staleNewVersionTabFrozen": true,
-      "escapeCannotDismiss": true,
-      "refreshLoadsFreshJourney": true,
-      "stalePanelEntrypointsChecked": 6,
-      "stalePanelsCannotReplaceRefresh": true,
-      "focusTrap": true,
-      "quotaFailurePreservesProgress": true,
-      "quotaFailureMessage": "暂时无法清空",
-      "simulatedPostCommitUiFailure": {
-        "correctlyReportedAsAlreadyCleared": true,
-        "message": "进度已清空，但页面未能重新加载场景",
-        "refreshLoadsFreshJourney": true
-      }
+      "staleTabGuideHidden": true,
+      "legacyWriteIgnored": true,
+      "staleReloadFresh": true,
+      "newProgressResumed": true,
+      "guidePreferencesReset": true,
+      "guidePreferencesResumed": true,
+      "verifiedAt": "2026-12-03T06:59:17.196Z"
     },
-    "localMobileConfirmation": {
-      "width": 390,
-      "height": 844,
-      "overflow": false,
-      "buttonMinimumHeight": 44,
-      "cancelInitiallyFocused": true
+    "localInvitation": {
+      "defaultEnabled": false,
+      "observedWallSeconds": 108.216,
+      "eligibleSeconds": 90,
+      "attempts": 12,
+      "shown": true,
+      "automaticallyEnabled": false,
+      "dismissedSuccessfully": true,
+      "dismissalEvidence": "Observed by the browser operator; the sampled timing log ends when the invitation first becomes visible."
     },
-    "cloudMain": {
+    "localExperience": {
       "verificationStatus": "passed",
-      "chaptersCompleted": 8,
-      "successfulRouteActions": 625,
-      "allCompleted": true,
-      "view": "ModelScope official full view",
-      "viewUrl": "https://www.modelscope.cn/studios/xiaolv/foldlight-islands?mode=full",
-      "method": "Real ego-browser keyboard and puzzle-button actions in the production iframe; DOM player position and visible completion dialogue verified.",
-      "runtimeErrorsCollected": false,
-      "runtimeErrorCount": null,
-      "completedAt": "2026-12-03T04:48:30.283Z"
+      "ghostMovesWithoutChangingPlayer": true,
+      "ghostPreferencePreservesRoute": true,
+      "modalPausesGhost": true,
+      "reducedMotionStatic": true,
+      "backgroundHidesGuide": true,
+      "keyboardTrapAndSelect": true,
+      "deviationReplans": true,
+      "landscapeGuideCard": {
+        "viewportHeight": 390,
+        "top": 85,
+        "bottom": 265,
+        "overflow": false
+      },
+      "mobileReset": {
+        "overflow": false,
+        "cancelInitiallyFocused": true,
+        "buttonMinimumHeight": 44
+      },
+      "puzzleControlScrollReveal": {
+        "verifiedVisually": true,
+        "evidence": "Browser operator confirmed the current scroll-reveal screenshot."
+      },
+      "verifiedAt": "2026-12-03T07:08:42.358Z"
+    },
+    "cloudGuidance": {
+      "verificationStatus": "pending_deployment",
+      "chaptersCompleted": 0
     },
     "cloudReset": {
-      "cancelReturnedToHandbook": true,
-      "resetConfirmed": true,
-      "staleTabFrozen": true,
-      "escapeCannotDismiss": true,
-      "reloadHasNoContinue": true,
-      "verifiedAt": "2026-12-03T04:42:04.549Z",
-      "allEightCompletedThenCleared": true,
-      "postWinRefreshHasNoContinue": true,
-      "postWinResetVerifiedAt": "2026-12-03T04:48:56.835Z"
+      "verificationStatus": "pending_deployment"
+    },
+    "localMobileGuidance": {
+      "verificationStatus": "passed",
+      "width": 390,
+      "height": 844,
+      "chapter": 1,
+      "actions": 126,
+      "completed": true,
+      "finishRequirementsMet": true,
+      "regularTasksCompleted": 2,
+      "hiddenAreasDiscovered": 1,
+      "hiddenTasksCompleted": 1,
+      "puzzles": [
+        {
+          "id": "harbor-circuit",
+          "kind": "circuit",
+          "solved": true,
+          "rewardGranted": true
+        },
+        {
+          "id": "harbor-secret-pipes",
+          "kind": "pipes",
+          "solved": true,
+          "rewardGranted": true
+        }
+      ],
+      "stepKindsObserved": [
+        "move",
+        "fold",
+        "2d",
+        "interact",
+        "puzzle"
+      ],
+      "observedRuntimeErrors": 0,
+      "startedAt": "2026-12-03T07:08:42.363Z",
+      "finishedAt": "2026-12-03T07:09:12.318Z",
+      "scope": "One complete guided chapter on a mobile-sized viewport; not an eight-chapter mobile replay."
+    },
+    "shortLandscapeAtlasAdjustment": {
+      "verificationStatus": "pending_final_build_and_screenshot",
+      "scope": "Last CSS adjustment separating the atlas and view-toggle controls."
     }
   },
   "chapters": [
     {
       "chapter": 1,
       "title": "潮汐邮港",
-      "localMainActions": 38,
-      "localCompleted": true,
-      "cloudMainActions": 38,
-      "cloudCompleted": true
+      "localGuideActions": 128,
+      "completed": true,
+      "finishRequirementsMet": true,
+      "targets": [
+        "task:side-letter",
+        "task:side-blue-shell",
+        "discovery",
+        "task:secret-task-tide-compass",
+        "main"
+      ],
+      "stepKindsObserved": [
+        "move",
+        "fold",
+        "2d",
+        "interact",
+        "puzzle"
+      ],
+      "tasks": [
+        {
+          "id": "side-letter",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "side-blue-shell",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "secret-task-tide-compass",
+          "hidden": true,
+          "completed": true
+        }
+      ],
+      "hiddenAreaDiscovered": true,
+      "puzzles": [
+        {
+          "id": "harbor-circuit",
+          "kind": "circuit",
+          "solved": true,
+          "rewardGranted": true
+        },
+        {
+          "id": "harbor-secret-pipes",
+          "kind": "pipes",
+          "solved": true,
+          "rewardGranted": true
+        }
+      ],
+      "observedRuntimeErrors": 0,
+      "finishedAt": "2026-12-03T07:00:07.704Z"
     },
     {
       "chapter": 2,
       "title": "风栖庭院",
-      "localMainActions": 52,
-      "localCompleted": true,
-      "cloudMainActions": 52,
-      "cloudCompleted": true
+      "localGuideActions": 159,
+      "completed": true,
+      "finishRequirementsMet": true,
+      "targets": [
+        "task:side-garden-shell",
+        "task:side-seeds",
+        "discovery",
+        "task:secret-task-rain-seedling",
+        "main"
+      ],
+      "stepKindsObserved": [
+        "move",
+        "fold",
+        "2d",
+        "interact",
+        "puzzle"
+      ],
+      "tasks": [
+        {
+          "id": "side-garden-shell",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "side-seeds",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "secret-task-rain-seedling",
+          "hidden": true,
+          "completed": true
+        }
+      ],
+      "hiddenAreaDiscovered": true,
+      "puzzles": [
+        {
+          "id": "court-mirrors",
+          "kind": "mirrors",
+          "solved": true,
+          "rewardGranted": true
+        }
+      ],
+      "observedRuntimeErrors": 0,
+      "finishedAt": "2026-12-03T07:01:37.882Z"
     },
     {
       "chapter": 3,
       "title": "云尽灯塔",
-      "localMainActions": 66,
-      "localCompleted": true,
-      "cloudMainActions": 66,
-      "cloudCompleted": true
+      "localGuideActions": 177,
+      "completed": true,
+      "finishRequirementsMet": true,
+      "targets": [
+        "task:side-ridge-shell",
+        "task:side-parcel",
+        "discovery",
+        "task:secret-task-shadow-lens",
+        "main"
+      ],
+      "stepKindsObserved": [
+        "move",
+        "fold",
+        "2d",
+        "interact",
+        "puzzle"
+      ],
+      "tasks": [
+        {
+          "id": "side-ridge-shell",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "side-parcel",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "secret-task-shadow-lens",
+          "hidden": true,
+          "completed": true
+        }
+      ],
+      "hiddenAreaDiscovered": true,
+      "puzzles": [
+        {
+          "id": "cloud-code",
+          "kind": "code",
+          "solved": true,
+          "rewardGranted": true
+        },
+        {
+          "id": "ridge-secret-gears",
+          "kind": "gears",
+          "solved": true,
+          "rewardGranted": true
+        }
+      ],
+      "observedRuntimeErrors": 0,
+      "finishedAt": "2026-12-03T07:02:23.408Z"
     },
     {
       "chapter": 4,
       "title": "潮汐水闸",
-      "localMainActions": 65,
-      "localCompleted": true,
-      "cloudMainActions": 65,
-      "cloudCompleted": true
+      "localGuideActions": 188,
+      "completed": true,
+      "finishRequirementsMet": true,
+      "targets": [
+        "task:side-tide-shell",
+        "task:side-toolkit",
+        "discovery",
+        "task:secret-task-old-diving-bell",
+        "main"
+      ],
+      "stepKindsObserved": [
+        "move",
+        "fold",
+        "2d",
+        "interact",
+        "puzzle"
+      ],
+      "tasks": [
+        {
+          "id": "side-tide-shell",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "side-toolkit",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "secret-task-old-diving-bell",
+          "hidden": true,
+          "completed": true
+        }
+      ],
+      "hiddenAreaDiscovered": true,
+      "puzzles": [
+        {
+          "id": "sluice-circuit",
+          "kind": "circuit",
+          "solved": true,
+          "rewardGranted": true
+        },
+        {
+          "id": "sluice-secret-pipes",
+          "kind": "pipes",
+          "solved": true,
+          "rewardGranted": true
+        }
+      ],
+      "observedRuntimeErrors": 0,
+      "finishedAt": "2026-12-03T07:03:12.172Z"
     },
     {
       "chapter": 5,
       "title": "星图花园",
-      "localMainActions": 74,
-      "localCompleted": true,
-      "cloudMainActions": 74,
-      "cloudCompleted": true
+      "localGuideActions": 175,
+      "completed": true,
+      "finishRequirementsMet": true,
+      "targets": [
+        "task:side-lens",
+        "task:side-star-letter",
+        "discovery",
+        "task:secret-task-pocket-orrery",
+        "main"
+      ],
+      "stepKindsObserved": [
+        "move",
+        "fold",
+        "2d",
+        "puzzle",
+        "interact"
+      ],
+      "tasks": [
+        {
+          "id": "side-lens",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "side-star-letter",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "secret-task-pocket-orrery",
+          "hidden": true,
+          "completed": true
+        }
+      ],
+      "hiddenAreaDiscovered": true,
+      "puzzles": [
+        {
+          "id": "stars-mirrors",
+          "kind": "mirrors",
+          "solved": true,
+          "rewardGranted": true
+        },
+        {
+          "id": "star-code",
+          "kind": "code",
+          "solved": true,
+          "rewardGranted": true
+        },
+        {
+          "id": "stars-secret-balance",
+          "kind": "balance",
+          "solved": true,
+          "rewardGranted": true
+        }
+      ],
+      "observedRuntimeErrors": 0,
+      "finishedAt": "2026-12-03T07:03:59.653Z"
     },
     {
       "chapter": 6,
       "title": "远航灯塔",
-      "localMainActions": 114,
-      "localCompleted": true,
-      "cloudMainActions": 114,
-      "cloudCompleted": true
+      "localGuideActions": 203,
+      "completed": true,
+      "finishRequirementsMet": true,
+      "targets": [
+        "task:side-letter",
+        "task:side-relay-shell",
+        "discovery",
+        "task:secret-task-shipyard-badge",
+        "main"
+      ],
+      "stepKindsObserved": [
+        "move",
+        "fold",
+        "2d",
+        "interact",
+        "puzzle"
+      ],
+      "tasks": [
+        {
+          "id": "side-letter",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "side-relay-shell",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "secret-task-shipyard-badge",
+          "hidden": true,
+          "completed": true
+        }
+      ],
+      "hiddenAreaDiscovered": true,
+      "puzzles": [
+        {
+          "id": "voyage-circuit",
+          "kind": "balance",
+          "solved": true,
+          "rewardGranted": true
+        },
+        {
+          "id": "voyage-mirrors",
+          "kind": "mirrors",
+          "solved": true,
+          "rewardGranted": true
+        },
+        {
+          "id": "voyage-code",
+          "kind": "code",
+          "solved": true,
+          "rewardGranted": true
+        },
+        {
+          "id": "dock-secret-gears",
+          "kind": "gears",
+          "solved": true,
+          "rewardGranted": true
+        }
+      ],
+      "observedRuntimeErrors": 0,
+      "finishedAt": "2026-12-03T07:04:53.217Z"
     },
     {
       "chapter": 7,
       "title": "回声档案馆",
-      "localMainActions": 91,
-      "localCompleted": true,
-      "cloudMainActions": 91,
-      "cloudCompleted": true
+      "localGuideActions": 186,
+      "completed": true,
+      "finishRequirementsMet": true,
+      "targets": [
+        "task:side-print",
+        "task:side-archive-lens",
+        "discovery",
+        "task:secret-task-echo-cylinder",
+        "main"
+      ],
+      "stepKindsObserved": [
+        "move",
+        "fold",
+        "2d",
+        "interact",
+        "puzzle"
+      ],
+      "tasks": [
+        {
+          "id": "side-print",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "side-archive-lens",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "secret-task-echo-cylinder",
+          "hidden": true,
+          "completed": true
+        }
+      ],
+      "hiddenAreaDiscovered": true,
+      "puzzles": [
+        {
+          "id": "archive-code",
+          "kind": "code",
+          "solved": true,
+          "rewardGranted": true
+        },
+        {
+          "id": "archive-circuit",
+          "kind": "gears",
+          "solved": true,
+          "rewardGranted": true
+        },
+        {
+          "id": "archive-mirrors",
+          "kind": "mirrors",
+          "solved": true,
+          "rewardGranted": true
+        }
+      ],
+      "observedRuntimeErrors": 0,
+      "finishedAt": "2026-12-03T07:05:42.689Z"
     },
     {
       "chapter": 8,
       "title": "万象归航",
-      "localMainActions": 125,
-      "localCompleted": true,
-      "cloudMainActions": 125,
-      "cloudCompleted": true
+      "localGuideActions": 242,
+      "completed": true,
+      "finishRequirementsMet": true,
+      "targets": [
+        "task:side-home-shell",
+        "task:side-last-letter",
+        "discovery",
+        "task:secret-task-homeward-medallion",
+        "main"
+      ],
+      "stepKindsObserved": [
+        "move",
+        "fold",
+        "2d",
+        "puzzle",
+        "interact"
+      ],
+      "tasks": [
+        {
+          "id": "side-home-shell",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "side-last-letter",
+          "hidden": false,
+          "completed": true
+        },
+        {
+          "id": "secret-task-homeward-medallion",
+          "hidden": true,
+          "completed": true
+        }
+      ],
+      "hiddenAreaDiscovered": true,
+      "puzzles": [
+        {
+          "id": "final-circuit",
+          "kind": "pipes",
+          "solved": true,
+          "rewardGranted": true
+        },
+        {
+          "id": "final-mirrors",
+          "kind": "mirrors",
+          "solved": true,
+          "rewardGranted": true
+        },
+        {
+          "id": "final-code",
+          "kind": "code",
+          "solved": true,
+          "rewardGranted": true
+        },
+        {
+          "id": "final-secret-balance",
+          "kind": "balance",
+          "solved": true,
+          "rewardGranted": true
+        }
+      ],
+      "observedRuntimeErrors": 0,
+      "finishedAt": "2026-12-03T07:06:46.778Z"
     }
   ],
   "previousVersionEvidence": {
-    "version": "4.0.0",
-    "appliesToCurrentVersionOnlyAsHistory": true,
-    "localCompletionist": {
-      "chapters": 8,
-      "actions": 2660,
-      "allCompleted": true,
-      "observedRuntimeErrors": 0,
-      "allRegionsInitiallyHidden": true,
-      "allDiscoveryCheckpointsRestored": true,
-      "memories": 32,
-      "notes": 37
+    "schemaVersion": 1,
+    "project": "Foldlight Islands",
+    "version": "4.1.0",
+    "saveSchemaVersion": 4,
+    "verifiedDate": "2026-12-03",
+    "status": "local_and_cloud_passed",
+    "localArtifact": {
+      "htmlBytes": 740767,
+      "htmlSha256": "517f88ef8076deb0fcc8bbc317d94a6a4d140e21e670c6d41840d281c515098c"
     },
-    "localRegressionAssertions": {
-      "total": 34,
-      "passed": 34
+    "deployment": {
+      "platform": "ModelScope Static",
+      "studioUrl": "https://www.modelscope.cn/studios/xiaolv/foldlight-islands",
+      "gameUrl": "https://xiaolv-foldlight-islands.ms.show/",
+      "version": "4.1.0",
+      "verificationStatus": "passed",
+      "anonymousHttpStatus": 200,
+      "identicalToLocalRelease": true,
+      "cloudHtmlSha256": "517f88ef8076deb0fcc8bbc317d94a6a4d140e21e670c6d41840d281c515098c",
+      "cloudHtmlBytes": 740767,
+      "integrityVerifiedAt": "2026-12-03T04:41:33.311Z",
+      "modelscopeCommit": "0ceb3336"
     },
-    "localOffline": {
-      "movementAndHintsPassed": true,
-      "externalResourceRequests": 0
+    "automated": {
+      "command": "npm test",
+      "passed": 109,
+      "failed": 0,
+      "skipped": 0,
+      "packageCommand": "npm run package",
+      "typecheckBuildAndPackagePassed": true,
+      "abstractQuestStates": 583058,
+      "allQuestStatesCanReachWin": true,
+      "puzzleInternalStatesVerifiedSeparately": true,
+      "storageInterleavingAndFailureCasesPassed": true,
+      "githubCi": {
+        "status": "success",
+        "durationSeconds": 38,
+        "sourceCommit": "95702e983479f25ba9185fa3dc9f39d1ec460dd7",
+        "commitUrl": "https://github.com/xiaolvtongxue-zt/foldlight-islands/commit/95702e983479f25ba9185fa3dc9f39d1ec460dd7",
+        "runUrl": "https://github.com/xiaolvtongxue-zt/foldlight-islands/actions/runs/47036758717"
+      }
     },
-    "hintSample": {
-      "states": 137,
-      "searchFallbacks": 0,
-      "maximumObservedMs": 85,
-      "timingIsMachineDependent": true
+    "browser": {
+      "tool": "ego-browser",
+      "localMain": {
+        "chapters": 8,
+        "actions": 625,
+        "allCompleted": true,
+        "observedRuntimeErrors": 0
+      },
+      "localReset": {
+        "cancelPreservesProgress": true,
+        "resetsToUnstartedFirstChapter": true,
+        "continueButtonHidden": true,
+        "onlyActiveMarkerRemainsAfterReset": true,
+        "realLegacyVersionWriteIgnored": true,
+        "newCheckpointRestored": true,
+        "allEightCompletedThenCleared": true,
+        "postWinReloadHasNoContinue": true,
+        "staleNewVersionTabFrozen": true,
+        "escapeCannotDismiss": true,
+        "refreshLoadsFreshJourney": true,
+        "stalePanelEntrypointsChecked": 6,
+        "stalePanelsCannotReplaceRefresh": true,
+        "focusTrap": true,
+        "quotaFailurePreservesProgress": true,
+        "quotaFailureMessage": "暂时无法清空",
+        "simulatedPostCommitUiFailure": {
+          "correctlyReportedAsAlreadyCleared": true,
+          "message": "进度已清空，但页面未能重新加载场景",
+          "refreshLoadsFreshJourney": true
+        }
+      },
+      "localMobileConfirmation": {
+        "width": 390,
+        "height": 844,
+        "overflow": false,
+        "buttonMinimumHeight": 44,
+        "cancelInitiallyFocused": true
+      },
+      "cloudMain": {
+        "verificationStatus": "passed",
+        "chaptersCompleted": 8,
+        "successfulRouteActions": 625,
+        "allCompleted": true,
+        "view": "ModelScope official full view",
+        "viewUrl": "https://www.modelscope.cn/studios/xiaolv/foldlight-islands?mode=full",
+        "method": "Real ego-browser keyboard and puzzle-button actions in the production iframe; DOM player position and visible completion dialogue verified.",
+        "runtimeErrorsCollected": false,
+        "runtimeErrorCount": null,
+        "completedAt": "2026-12-03T04:48:30.283Z"
+      },
+      "cloudReset": {
+        "cancelReturnedToHandbook": true,
+        "resetConfirmed": true,
+        "staleTabFrozen": true,
+        "escapeCannotDismiss": true,
+        "reloadHasNoContinue": true,
+        "verifiedAt": "2026-12-03T04:42:04.549Z",
+        "allEightCompletedThenCleared": true,
+        "postWinRefreshHasNoContinue": true,
+        "postWinResetVerifiedAt": "2026-12-03T04:48:56.835Z"
+      }
     },
-    "cloudMain": {
-      "chapters": 8,
-      "successfulRouteActions": 625,
-      "allCompleted": true,
-      "method": "DOM player position and visible completion dialogue",
-      "runtimeErrorsCollected": false
-    }
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "潮汐邮港",
+        "localMainActions": 38,
+        "localCompleted": true,
+        "cloudMainActions": 38,
+        "cloudCompleted": true
+      },
+      {
+        "chapter": 2,
+        "title": "风栖庭院",
+        "localMainActions": 52,
+        "localCompleted": true,
+        "cloudMainActions": 52,
+        "cloudCompleted": true
+      },
+      {
+        "chapter": 3,
+        "title": "云尽灯塔",
+        "localMainActions": 66,
+        "localCompleted": true,
+        "cloudMainActions": 66,
+        "cloudCompleted": true
+      },
+      {
+        "chapter": 4,
+        "title": "潮汐水闸",
+        "localMainActions": 65,
+        "localCompleted": true,
+        "cloudMainActions": 65,
+        "cloudCompleted": true
+      },
+      {
+        "chapter": 5,
+        "title": "星图花园",
+        "localMainActions": 74,
+        "localCompleted": true,
+        "cloudMainActions": 74,
+        "cloudCompleted": true
+      },
+      {
+        "chapter": 6,
+        "title": "远航灯塔",
+        "localMainActions": 114,
+        "localCompleted": true,
+        "cloudMainActions": 114,
+        "cloudCompleted": true
+      },
+      {
+        "chapter": 7,
+        "title": "回声档案馆",
+        "localMainActions": 91,
+        "localCompleted": true,
+        "cloudMainActions": 91,
+        "cloudCompleted": true
+      },
+      {
+        "chapter": 8,
+        "title": "万象归航",
+        "localMainActions": 125,
+        "localCompleted": true,
+        "cloudMainActions": 125,
+        "cloudCompleted": true
+      }
+    ],
+    "previousVersionEvidence": {
+      "version": "4.0.0",
+      "appliesToCurrentVersionOnlyAsHistory": true,
+      "localCompletionist": {
+        "chapters": 8,
+        "actions": 2660,
+        "allCompleted": true,
+        "observedRuntimeErrors": 0,
+        "allRegionsInitiallyHidden": true,
+        "allDiscoveryCheckpointsRestored": true,
+        "memories": 32,
+        "notes": 37
+      },
+      "localRegressionAssertions": {
+        "total": 34,
+        "passed": 34
+      },
+      "localOffline": {
+        "movementAndHintsPassed": true,
+        "externalResourceRequests": 0
+      },
+      "hintSample": {
+        "states": 137,
+        "searchFallbacks": 0,
+        "maximumObservedMs": 85,
+        "timingIsMachineDependent": true
+      },
+      "cloudMain": {
+        "chapters": 8,
+        "successfulRouteActions": 625,
+        "allCompleted": true,
+        "method": "DOM player position and visible completion dialogue",
+        "runtimeErrorsCollected": false
+      }
+    },
+    "limits": [
+      "Cloud main-story verification used ModelScope official full view; the ordinary embedded view was checked for reset behavior, not a complete eight-chapter replay.",
+      "Cloud JavaScript error logs were not collected.",
+      "Both 4.1.0 browser runs are main-story routes, not a completionist rerun.",
+      "Reset generation isolation does not merge ordinary saves from concurrent tabs in the same journey; last writer still wins.",
+      "Version 4.0.0 completionist and offline checks are historical evidence, not a rerun for 4.1.0.",
+      "Docker build and container runtime were not tested locally.",
+      "No complete device/browser matrix, long-term uptime or resource-quota verification."
+    ]
   },
   "limits": [
-    "Cloud main-story verification used ModelScope official full view; the ordinary embedded view was checked for reset behavior, not a complete eight-chapter replay.",
-    "Cloud JavaScript error logs were not collected.",
-    "Both 4.1.0 browser runs are main-story routes, not a completionist rerun.",
-    "Reset generation isolation does not merge ordinary saves from concurrent tabs in the same journey; last writer still wins.",
-    "Version 4.0.0 completionist and offline checks are historical evidence, not a rerun for 4.1.0.",
-    "Docker build and container runtime were not tested locally.",
-    "No complete device/browser matrix, long-term uptime or resource-quota verification."
+    "Version 4.2.0 has local verification only; its ModelScope deployment, cloud behavior, GitHub CI and release are not yet verified.",
+    "The current guided browser route completes all main and selected side/hidden tasks and all twenty-one puzzles, but does not collect every memory or note.",
+    "Chapter one retains all 128 observed actions, including repeated openings of completed puzzles; puzzle coverage is deduplicated by puzzle ID.",
+    "The final short-landscape atlas/view-toggle spacing adjustment and distribution-package integrity await their final checks.",
+    "Planner timings are measurements on one local machine, not frame-rate or device performance guarantees.",
+    "Reset generation isolation does not merge ordinary concurrent saves in the same journey; the last write still wins.",
+    "Version 4.1.0 cloud results and version 4.0.0 completionist/offline results are historical evidence, not a rerun on version 4.2.0.",
+    "Docker build and container runtime, a complete browser/device matrix, and long-term uptime/resource quotas were not tested.",
+    "The mobile browser route covers chapter one at 390 by 844, not all eight chapters or a complete device matrix."
   ]
 }
