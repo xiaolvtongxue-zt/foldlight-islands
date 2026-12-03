@@ -1,0 +1,927 @@
+{
+  "title": "折光群岛 / Foldlight Islands",
+  "representation": "Eight distinct authored coastal exploration chapters, permanent environment-triggered secrets and six families of real logical mechanisms",
+  "stack": [
+    "Three.js 0.183",
+    "TypeScript 5.8",
+    "Vite 6",
+    "inline single HTML"
+  ],
+  "authoritativeState": {
+    "rules": "src/logic.ts",
+    "levels": "src/levels.ts",
+    "fields": [
+      "node",
+      "mode",
+      "key",
+      "switched",
+      "flags",
+      "collected",
+      "memories",
+      "runeProgress",
+      "moves",
+      "folds",
+      "interactions",
+      "won",
+      "puzzles",
+      "clues"
+    ],
+    "victory": "At goal node in 3d, with key and all level.requiredFlags",
+    "interaction": "Explicit E/button action at the current node; allowedMode defaults to 3d, ridge projection investigation requires 2d",
+    "gates": "Unknown/hidden endpoints reject traversal; requirements and forbidden flags govern bidirectional open edges",
+    "puzzles": "src/puzzles.ts: actual circuit toggles, mirror beam propagation and typed code constraints",
+    "secrets": "src/secrets.ts: public unlisted investigations, permanent reveal flags, hidden nodes/islands/tasks and gated souvenirs"
+  },
+  "chapters": [
+    {
+      "id": 0,
+      "title": "潮汐邮港",
+      "nodes": 109,
+      "initialNodes": 102,
+      "hiddenNodes": 7,
+      "islands": 7,
+      "hiddenIslands": 1,
+      "physicalEdges": 140,
+      "foldEdges": 5,
+      "requiredTasks": 3,
+      "optionalTasks": 3,
+      "hiddenTasks": 1,
+      "memories": 4,
+      "clues": 3,
+      "puzzleCount": 2,
+      "puzzles": [
+        {
+          "id": "harbor-circuit",
+          "kind": "circuit",
+          "title": "邮站配电盘",
+          "size": 3,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        },
+        {
+          "id": "harbor-secret-pipes",
+          "kind": "pipes",
+          "title": "旧测站回水管",
+          "size": 3,
+          "hintLayers": 3,
+          "hiddenUntil": "secret:harbor"
+        }
+      ],
+      "secretAreas": [
+        {
+          "name": "潮痕旧测站",
+          "hiddenUntil": "secret:harbor",
+          "biome": "harbor"
+        }
+      ],
+      "requiredFlags": [
+        "harbor-grid",
+        "dispatch"
+      ],
+      "tasks": [
+        {
+          "label": "探索灯芯巷的北侧小径，寻找灯芯。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "修复配电邮站中央的灯阵。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "拜访邮差广场的航路邮差。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把褪色的旧信带给配电邮站的旅人。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把蓝纹贝壳带给渡船街的孩子。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "隐秘探索 · 潮汐铜罗盘：完成此处的装置并留下一份纪念。",
+          "required": false,
+          "hiddenUntil": "secret:harbor"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "title": "风栖庭院",
+      "nodes": 109,
+      "initialNodes": 102,
+      "hiddenNodes": 7,
+      "islands": 7,
+      "hiddenIslands": 1,
+      "physicalEdges": 128,
+      "foldEdges": 5,
+      "requiredTasks": 4,
+      "optionalTasks": 3,
+      "hiddenTasks": 1,
+      "memories": 4,
+      "clues": 3,
+      "puzzleCount": 1,
+      "puzzles": [
+        {
+          "id": "court-mirrors",
+          "kind": "mirrors",
+          "title": "温室折光台",
+          "size": 4,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        }
+      ],
+      "secretAreas": [
+        {
+          "name": "雨后侧园",
+          "hiddenUntil": "secret:garden",
+          "biome": "garden"
+        }
+      ],
+      "requiredFlags": [
+        "bell",
+        "court-beam",
+        "lantern-ready"
+      ],
+      "tasks": [
+        {
+          "label": "寻找风铃庭北侧的风铃。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "让温室折光台的光抵达接收器。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "探索藏灯花径，寻找灯芯。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "拜访守灯人，准备远行的提灯。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把潮声贝壳带给藏灯花径的园丁。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把温室种袋带给临海花台的育苗人。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "隐秘探索 · 雨铃花幼苗：完成此处的装置并留下一份纪念。",
+          "required": false,
+          "hiddenUntil": "secret:garden"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "云尽灯塔",
+      "nodes": 126,
+      "initialNodes": 119,
+      "hiddenNodes": 7,
+      "islands": 8,
+      "hiddenIslands": 1,
+      "physicalEdges": 148,
+      "foldEdges": 6,
+      "requiredTasks": 4,
+      "optionalTasks": 3,
+      "hiddenTasks": 1,
+      "memories": 4,
+      "clues": 5,
+      "puzzleCount": 2,
+      "puzzles": [
+        {
+          "id": "cloud-code",
+          "kind": "code",
+          "title": "山巅门牌锁",
+          "size": 3,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        },
+        {
+          "id": "ridge-secret-gears",
+          "kind": "gears",
+          "title": "远眺台六分仪",
+          "size": 4,
+          "hintLayers": 3,
+          "hiddenUntil": "secret:ridge"
+        }
+      ],
+      "secretAreas": [
+        {
+          "name": "影缝远眺台",
+          "hiddenUntil": "secret:ridge",
+          "biome": "observatory"
+        }
+      ],
+      "requiredFlags": [
+        "courier-seal",
+        "cloud-vault",
+        "lens-aligned"
+      ],
+      "tasks": [
+        {
+          "label": "取回海图台地的海图，交给旧邮站。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "收集街巷笔记，推理山巅门牌锁。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "寻找云梯街深处的灯芯。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "前往透镜平台，校准高塔透镜。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把山脚贝壳带给云梯街的远航人。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把登山补给带给云尽灯塔的学徒。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "隐秘探索 · 影线观测片：完成此处的装置并留下一份纪念。",
+          "required": false,
+          "hiddenUntil": "secret:ridge"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "潮汐水闸",
+      "nodes": 126,
+      "initialNodes": 119,
+      "hiddenNodes": 7,
+      "islands": 8,
+      "hiddenIslands": 1,
+      "physicalEdges": 162,
+      "foldEdges": 6,
+      "requiredTasks": 4,
+      "optionalTasks": 3,
+      "hiddenTasks": 1,
+      "memories": 4,
+      "clues": 3,
+      "puzzleCount": 2,
+      "puzzles": [
+        {
+          "id": "sluice-circuit",
+          "kind": "circuit",
+          "title": "泵站联动灯阵",
+          "size": 4,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        },
+        {
+          "id": "sluice-secret-pipes",
+          "kind": "pipes",
+          "title": "回声室排水管",
+          "size": 4,
+          "hintLayers": 3,
+          "hiddenUntil": "secret:sluice"
+        }
+      ],
+      "secretAreas": [
+        {
+          "name": "旧闸洞回声室",
+          "hiddenUntil": "secret:sluice",
+          "biome": "sluice"
+        }
+      ],
+      "requiredFlags": [
+        "sluice-open",
+        "pump-ready",
+        "tide-aligned"
+      ],
+      "tasks": [
+        {
+          "label": "调查阀岛的水下支路，取回齿轮。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "让浮桥恢复通行，把齿轮装回旧闸机。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "修复联动泵站的灯阵。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "带着灯芯前往校准台。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把潮汐贝壳带给灯芯台地的看潮人。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把防潮工具包带给水闸灯塔的修缮工。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "隐秘探索 · 微型潜水钟：完成此处的装置并留下一份纪念。",
+          "required": false,
+          "hiddenUntil": "secret:sluice"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "星图花园",
+      "nodes": 126,
+      "initialNodes": 119,
+      "hiddenNodes": 7,
+      "islands": 8,
+      "hiddenIslands": 1,
+      "physicalEdges": 162,
+      "foldEdges": 6,
+      "requiredTasks": 4,
+      "optionalTasks": 3,
+      "hiddenTasks": 1,
+      "memories": 4,
+      "clues": 6,
+      "puzzleCount": 3,
+      "puzzles": [
+        {
+          "id": "stars-mirrors",
+          "kind": "mirrors",
+          "title": "星光折射仪",
+          "size": 5,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        },
+        {
+          "id": "star-code",
+          "kind": "code",
+          "title": "星历门牌锁",
+          "size": 3,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        },
+        {
+          "id": "stars-secret-balance",
+          "kind": "balance",
+          "title": "星象悬臂秤",
+          "size": 4,
+          "hintLayers": 3,
+          "hiddenUntil": "secret:stars"
+        }
+      ],
+      "secretAreas": [
+        {
+          "name": "隐星平衡台",
+          "hiddenUntil": "secret:stars",
+          "biome": "observatory"
+        }
+      ],
+      "requiredFlags": [
+        "star-beam",
+        "stars-aligned",
+        "star-code-open"
+      ],
+      "tasks": [
+        {
+          "label": "校正初光镜庭的光路。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "阅读碑文，让三座星图石碑回应。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "整理星历笔记，打开档案中的门牌锁。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "寻找星图灯塔背后的灯芯。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把备用镜片带给潮纹回廊的观星人。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把观星家书带给星图灯塔的守夜人。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "隐秘探索 · 掌心星仪：完成此处的装置并留下一份纪念。",
+          "required": false,
+          "hiddenUntil": "secret:stars"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "远航灯塔",
+      "nodes": 143,
+      "initialNodes": 136,
+      "hiddenNodes": 7,
+      "islands": 9,
+      "hiddenIslands": 1,
+      "physicalEdges": 184,
+      "foldEdges": 7,
+      "requiredTasks": 7,
+      "optionalTasks": 3,
+      "hiddenTasks": 1,
+      "memories": 4,
+      "clues": 5,
+      "puzzleCount": 4,
+      "puzzles": [
+        {
+          "id": "voyage-circuit",
+          "kind": "balance",
+          "title": "中继起重平衡台",
+          "size": 6,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        },
+        {
+          "id": "voyage-mirrors",
+          "kind": "mirrors",
+          "title": "远航信号镜",
+          "size": 5,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        },
+        {
+          "id": "voyage-code",
+          "kind": "code",
+          "title": "远航门牌锁",
+          "size": 3,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        },
+        {
+          "id": "dock-secret-gears",
+          "kind": "gears",
+          "title": "吊装台传动轮",
+          "size": 5,
+          "hintLayers": 3,
+          "hiddenUntil": "secret:dock"
+        }
+      ],
+      "secretAreas": [
+        {
+          "name": "废船坞吊装台",
+          "hiddenUntil": "secret:dock",
+          "biome": "harbor"
+        }
+      ],
+      "requiredFlags": [
+        "courier-seal",
+        "relay-grid",
+        "relay-beam",
+        "relay-lit",
+        "voyage-lock",
+        "home-lit"
+      ],
+      "tasks": [
+        {
+          "label": "取回海图小岛的海图，交回起点邮站。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "调查中继站的水下支路，取出透镜。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "配平中继起重台，让装卸通路恢复。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "让信号镜把光送到接收器。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "把透镜安装在中继灯座上。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "结合沿途笔记，打开远航门牌锁。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "找到末岛灯芯，校准远航灯塔。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把船员家书带给装配台的船员。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把荧纹海贝带给远航灯塔的学徒。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "隐秘探索 · 旧船坞徽章：完成此处的装置并留下一份纪念。",
+          "required": false,
+          "hiddenUntil": "secret:dock"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "回声档案馆",
+      "nodes": 143,
+      "initialNodes": 136,
+      "hiddenNodes": 7,
+      "islands": 9,
+      "hiddenIslands": 1,
+      "physicalEdges": 184,
+      "foldEdges": 7,
+      "requiredTasks": 5,
+      "optionalTasks": 3,
+      "hiddenTasks": 1,
+      "memories": 4,
+      "clues": 7,
+      "puzzleCount": 3,
+      "puzzles": [
+        {
+          "id": "archive-code",
+          "kind": "code",
+          "title": "四位目录门牌",
+          "size": 4,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        },
+        {
+          "id": "archive-circuit",
+          "kind": "gears",
+          "title": "档案索引齿轮",
+          "size": 5,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        },
+        {
+          "id": "archive-mirrors",
+          "kind": "mirrors",
+          "title": "回声反射走廊",
+          "size": 5,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        }
+      ],
+      "secretAreas": [
+        {
+          "name": "书架后的留声室",
+          "hiddenUntil": "secret:archive",
+          "biome": "archive"
+        }
+      ],
+      "requiredFlags": [
+        "catalog-ready",
+        "archive-door",
+        "archive-grid",
+        "archive-beam",
+        "ledger-seal"
+      ],
+      "tasks": [
+        {
+          "label": "找回遗页街的目录页，交给接待岛管理员。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "整理四份档案笔记，推理目录门牌。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "校正档案索引齿轮，让书库通路对齐。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "把反射阅览室的光送回接收器。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "找回封存灯芯，并向末岛馆员登记。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把褪色版画带给纸页庭院的修复师。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把阅读镜片带给反射阅览室的读者。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "隐秘探索 · 回声蜡筒：完成此处的装置并留下一份纪念。",
+          "required": false,
+          "hiddenUntil": "secret:archive"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "万象归航",
+      "nodes": 143,
+      "initialNodes": 136,
+      "hiddenNodes": 7,
+      "islands": 9,
+      "hiddenIslands": 1,
+      "physicalEdges": 178,
+      "foldEdges": 7,
+      "requiredTasks": 7,
+      "optionalTasks": 3,
+      "hiddenTasks": 1,
+      "memories": 4,
+      "clues": 5,
+      "puzzleCount": 4,
+      "puzzles": [
+        {
+          "id": "final-circuit",
+          "kind": "pipes",
+          "title": "归航总输水台",
+          "size": 3,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        },
+        {
+          "id": "final-mirrors",
+          "kind": "mirrors",
+          "title": "万象折光镜阵",
+          "size": 6,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        },
+        {
+          "id": "final-code",
+          "kind": "code",
+          "title": "万象归航门牌",
+          "size": 4,
+          "hintLayers": 3,
+          "hiddenUntil": null
+        },
+        {
+          "id": "final-secret-balance",
+          "kind": "balance",
+          "title": "归航潮汐天平",
+          "size": 5,
+          "hintLayers": 3,
+          "hiddenUntil": "secret:finale"
+        }
+      ],
+      "secretAreas": [
+        {
+          "name": "三向信号观海台",
+          "hiddenUntil": "secret:finale",
+          "biome": "finale"
+        }
+      ],
+      "requiredFlags": [
+        "atlas-grid",
+        "final-seal",
+        "atlas-beam",
+        "atlas-lock",
+        "final-relay",
+        "atlas-lit"
+      ],
+      "tasks": [
+        {
+          "label": "接通归航总输水台，恢复港口水路。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "从海图库取回终航海图，交回归航邮港。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "校正万象镜庭的折射光路。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "探索深潮阀站，取出星海透镜。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "用沿途四份笔记推理归航门牌。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "找到灯芯，并为星海中继灯安装透镜。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "前往末岛，校准万象灯塔。",
+          "required": true,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把归航海贝带给万象镜庭的老船长。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "支线 · 把最后的家书带给万象灯塔的守望者。",
+          "required": false,
+          "hiddenUntil": null
+        },
+        {
+          "label": "隐秘探索 · 归航纪念章：完成此处的装置并留下一份纪念。",
+          "required": false,
+          "hiddenUntil": "secret:finale"
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "projection": "orthographic",
+    "initial": "oblique 3D",
+    "flat": "front-facing, depth ignored",
+    "inspection": "bounded horizontal orbit and zoom",
+    "exploration": "smooth character following",
+    "overview": "V toggles bounds-fitted 3D view; M opens interactive map and destination index"
+  },
+  "geometry": {
+    "source": "original procedural geometry",
+    "details": [
+      "curved clay roof tiles",
+      "recessed doors and shutters",
+      "layered limestone sea walls",
+      "lighthouse rails and lantern framing",
+      "rocks and timber dock",
+      "traveller with hat, coat, boots and bag",
+      "interactive residents, valves, parcels, runes and beacons"
+    ],
+    "optimization": "static world meshes merged by material; shared tile and prop primitives",
+    "layout": "Main islands retain 17 playable nodes each; chapter-specific coast center profiles and street topologies; each secret pocket adds two bridge nodes and five exploration nodes on an independent hidden island",
+    "biomes": [
+      "harbor",
+      "garden",
+      "ridge",
+      "sluice",
+      "observatory",
+      "archive",
+      "mirror",
+      "finale"
+    ]
+  },
+  "palette": {
+    "stone": "#f2e6cf",
+    "roof": "#bb674a",
+    "shutters": "#33796d",
+    "sea": "#72b7ae",
+    "brass": "#b99b58"
+  },
+  "lighting": {
+    "key": "warm directional sunlight from upper front left",
+    "fill": "hemisphere plus cool bounce",
+    "shadow": "single 2048px soft shadow map fitted to chapter bounds, disabled in lightweight quality",
+    "victory": "lighthouse emissive core, warm local light and restrained beam"
+  },
+  "motion": {
+    "water": "illustrative shader, not fluid simulation",
+    "walking": "render interpolation between valid graph nodes",
+    "reducedMotion": "instant camera switch, static sea and collectibles"
+  },
+  "controls": [
+    "click path tiles",
+    "WASD / arrows",
+    "Space dimension",
+    "E interact / read / open puzzle",
+    "J journal",
+    "V 3D overview",
+    "M interactive map",
+    "touch directional pad",
+    "R reset",
+    "H layered hints",
+    "Esc pause",
+    "drag to inspect",
+    "wheel / buttons zoom"
+  ],
+  "delivery": {
+    "entry": "release/modelscope-static/index.html",
+    "hosting": "ModelScope Static; Docker 7860 optional",
+    "runtimeExternalRequestsTarget": 0,
+    "rights": "original procedural game assets plus bundled Three.js MIT notice",
+    "cloudPublished": false
+  },
+  "revision": "v4-distinct-coasts-hidden-exploration",
+  "specificationDate": "2026-12-03",
+  "totals": {
+    "chapters": 8,
+    "nodes": 1025,
+    "initialNodes": 969,
+    "hiddenNodes": 56,
+    "islands": 65,
+    "hiddenIslands": 8,
+    "physicalEdges": 1286,
+    "foldEdges": 49,
+    "requiredTasks": 38,
+    "optionalTasks": 24,
+    "hiddenTasks": 8,
+    "memories": 32,
+    "clues": 37,
+    "puzzleCount": 21,
+    "puzzleKinds": {
+      "circuit": 2,
+      "pipes": 3,
+      "mirrors": 5,
+      "code": 5,
+      "gears": 3,
+      "balance": 3
+    }
+  },
+  "persistence": {
+    "key": "foldlight-v4",
+    "storage": "localStorage in the current browser and origin",
+    "checkpoint": "last arrived node, dimension, permanent reveal flags, task/inventory state, puzzle boards, read clues, rune progress, visited nodes and elapsed time",
+    "events": [
+      "node arrival",
+      "dimension toggle",
+      "changed interaction",
+      "puzzle operation"
+    ],
+    "completion": "chapter unlocks, best memory count and optional quest completion",
+    "migration": "foldlight-v1/v2/v3 chapter unlock and memory counts only; old checkpoints and side-quest flags are not restored to redesigned v4 maps"
+  },
+  "verification": {
+    "kind": "implementation specification and source-data counts",
+    "runtimeEvidence": "docs/validation-report.md",
+    "note": "This specification does not certify browser visibility, hidden-area traversal, visual/performance or deployment acceptance."
+  },
+  "narrative": {
+    "memoryCount": 32,
+    "format": "independent titles and short place/character stories; never reused gameplay hints",
+    "hiddenStories": 8
+  },
+  "puzzleDesign": {
+    "circuit": "cross-neighbor flips, 3x3 to 4x4",
+    "mirrors": "five distinct layouts, sources, receivers and walls; 4x4 through final 6x6 seven-turn route",
+    "code": "five locks with four dispersed notes each; sum/difference, ordering/exclusion, equality/partial sums and mixed constraints",
+    "hints": "three optional layers revealed only on request",
+    "notes": "only read notes displayed in journal; collection is not a hidden solving prerequisite",
+    "gears": "linked rings advance modulo a shared scale; target requires joint alignment",
+    "balance": "all weights loaded, torque equality with arm lengths and side counts; any valid distribution accepted",
+    "pipes": "rotated interface masks; source component must reach receiver with no unmatched openings; disconnected spare pipes ignored",
+    "mainlineVariety": "voyage uses load balance, archive uses index gears and finale uses water pipes in place of repeated circuits; reward identifiers stay compatible with their own quest gates"
+  },
+  "secrets": {
+    "regions": 8,
+    "nodesPerRegion": 7,
+    "souvenirs": 8,
+    "discovery": "environment observations, irrigation, 2d projection, low tide, instrument bearings, crane repair and combined archive indices",
+    "visibility": "hiddenUntil suppresses world, picking, traversal, map/index, tasks and initial display totals",
+    "unlisted": "public investigation marker and name are absent from the map until its tile is visited",
+    "permanence": "reveal flags survive consumption and reversible state changes; sluice secret exit does not depend on current tide"
+  }
+}

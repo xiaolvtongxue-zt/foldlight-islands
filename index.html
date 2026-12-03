@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/><meta name="theme-color" content="#dce9e3"/><meta name="description" content="折光群岛：在平面与空间之间穿行的原创探索解谜游戏。"/><title>折光群岛 · Foldlight Islands</title></head>
+<body>
+<canvas id="scene" aria-label="折光群岛游戏场景，点击石板移动，也可使用方向键" tabindex="0"></canvas>
+<div id="vignette"></div>
+<header><a class="brand" href="#" aria-label="折光群岛首页"><span class="brand-icon">◈</span><span>折光群岛<small>FOLDLIGHT ISLANDS</small></span></a><div class="top-actions"><span class="save-note" id="save-note">旅途自动保存</span><button id="sound" class="icon-button" aria-label="开启声音" title="声音">♫<span class="off-dot"></span></button><button id="settings" class="icon-button" aria-label="打开设置与帮助" title="设置与帮助">☷</button></div></header>
+<main id="hud" class="hidden">
+ <aside class="chapter-card"><span class="eyebrow" id="chapter-number"></span><h1 id="chapter-title"></h1><div id="difficulty"></div><p id="objective"></p><div class="inventory"><span id="key-status">◇ 灯芯未寻回</span><span id="memory-status">✧ 0 / 1</span></div><div id="exploration"></div><button id="journal" class="text-button">任务手册 <span>J ↗</span></button><button id="hint" class="text-button">需要一点灵感 <span>H ↗</span></button></aside>
+ <aside class="atlas"><div class="atlas-heading"><span>群岛航记</span><span id="chapter-count">01 / 08</span></div><svg id="mini-map" viewBox="0 0 180 110" aria-label="当前关卡路线图"></svg><div class="atlas-footer"><i></i><span id="mode-label">正在探索立体空间</span></div><button id="map-open" class="text-button">展开探索地图 <span>M ↗</span></button><button id="chapters" class="text-button">查看章节 <span>↗</span></button></aside>
+ <button id="interact" class="interaction-button hidden"></button><div class="mode-dock"><div id="mode-tip">远近之间，也藏着一条路</div><button id="fold" aria-label="切换到二维"><span id="cube-icon">◇</span><span id="fold-title">折成 2D</span><kbd>空格</kbd></button><div class="controls-line"><span>点击石板移动</span><b>·</b><span>方向键 / WASD</span><b>·</b><button id="reset">重来 R</button></div></div>
+ <button id="view-toggle" class="view-toggle">▧ 查看全图</button><div class="camera-tools"><button id="zoom-in" aria-label="放大场景">＋</button><button id="zoom-out" aria-label="缩小场景">−</button><button id="camera-reset" aria-label="恢复默认视角">⌖</button></div>
+ <div id="touch-pad" aria-label="移动控制"><button data-dir="up" aria-label="向前">↑</button><button data-dir="left" aria-label="向左">←</button><button data-dir="down" aria-label="向后">↓</button><button data-dir="right" aria-label="向右">→</button></div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="intro" class="intro-panel"><div class="eyebrow">一场关于视角的海岛漫游</div><h1>把世界折起，<br/>让远方靠近。</h1><p>有些路，只有在平面里相连。<br/>有些风景，需要回到空间里寻找。</p><p class="intro-story">成为灯塔信使，穿行于八片失落的海域。<br/>送达委托，破解机关，让灯塔重新亮起。</p><button id="start" class="primary">启程探索 <span>↗</span></button><button id="continue" class="text-button hidden">继续上次的旅程 <span>→</span></button><div class="intro-foot"><span>8 章推理探索</span><span>自由切换 2D / 3D</span><span>无需下载</span></div></section>
+<div id="modal" class="modal-backdrop hidden"><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button id="close-modal" class="close" aria-label="关闭对话框">×</button><div id="modal-content"></div></section></div>
+<div id="loading"><span class="loading-mark">◈</span><p>正在唤醒群岛…</p></div>
+<script type="module" src="/src/main.ts"></script>
+</body></html>

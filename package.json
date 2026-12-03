@@ -1,0 +1,32 @@
+{
+  "name": "foldlight-islands",
+  "version": "4.0.0",
+  "description": "An open-source 2D/3D exploration puzzle game with eight handcrafted chapters, built with Three.js and TypeScript.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaolvtongxue-zt/foldlight-islands.git"
+  },
+  "homepage": "https://www.modelscope.cn/studios/xiaolv/foldlight-islands",
+  "bugs": "https://github.com/xiaolvtongxue-zt/foldlight-islands/issues",
+  "keywords": ["threejs", "puzzle-game", "exploration", "typescript", "webgl", "offline"],
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "tsx --test tests/*.test.ts",
+    "package": "npm run build && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "three": "^0.183.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.183.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.4.1",
+    "vite-plugin-singlefile": "^2.3.0",
+    "tsx": "^4.20.6"
+  }
+}

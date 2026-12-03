@@ -1,0 +1,36 @@
+node_modules/
+dist/
+artifacts/
+release/
+coverage/
+.vite/
+.cache/
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.pem
+*.key
+.npmrc
+.codex/
+.claude/
+.vscode/
+.idea/
+
+# Browser sessions and local QA output
+playwright-report/
+test-results/
+.playwright/
+browser-profile/
+browser-data/
+user-data-dir/
+*.har
+*.trace
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
